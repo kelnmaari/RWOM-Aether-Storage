@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AS_Inspect_Stacks>堆叠：{0} / {1}（共 {2} 件）</TM_AS_Inspect_Stacks>
+  <TM_AS_Inspect_Aether>以太：{0} | {1}（{2}/{3}）&#10;{4}</TM_AS_Inspect_Aether>
+  <TM_AS_Stasis_Active>静滞已激活：如同屋顶下遮蔽；食物与尸体不会腐烂；受精卵不会孵化。</TM_AS_Stasis_Active>
+  <TM_AS_Depressurized_Holding>已失压：现有物品安全保留；新存入上限为 {0} 组。</TM_AS_Depressurized_Holding>
+  <TM_AS_Status_Active>已加压（免疫太阳耀斑）</TM_AS_Status_Active>
+  <TM_AS_Status_Unpressurized>无以太压力</TM_AS_Status_Unpressurized>
+  <TM_AS_Status_Off>已关闭</TM_AS_Status_Off>
+  <TM_AS_Status_Disabled>以太流动已禁用</TM_AS_Status_Disabled>
+  <TM_AS_ToggleHideItems>隐藏内容物</TM_AS_ToggleHideItems>
+  <TM_AS_ToggleHideItemsDesc>隐藏以太仓库内堆叠物品的绘制，以保持画面整洁并提高帧率。</TM_AS_ToggleHideItemsDesc>
+  <TM_AS_Imp_Pure>纯净魔力：100% 容量，正常消耗，完全静滞。</TM_AS_Imp_Pure>
+  <TM_AS_Imp_Anima>灵树恩典：消耗 -20%，完全静滞。</TM_AS_Imp_Anima>
+  <TM_AS_Imp_Wild>狂野涌动：消耗 +25%，有无害火花风险，完全静滞。</TM_AS_Imp_Wild>
+  <TM_AS_Imp_Necrotic>死灵瘴气：消耗 +10%，会泄漏瘴气，完全静滞。</TM_AS_Imp_Necrotic>
+  <TM_AS_Imp_Void>虚空薄雾：额外容量 +15%，消耗 +25%，会泄漏薄雾，完全静滞。</TM_AS_Imp_Void>
+  <TM_AS_Imp_Fire>火焰以太：消耗 +5%，暖色微光，完全静滞。</TM_AS_Imp_Fire>
+  <TM_AS_Imp_Frost>冰霜以太：消耗 -15%，冰蓝微光，完全静滞。</TM_AS_Imp_Frost>
+  <TM_AS_Imp_Lightning>雷电以太：额外容量 +5%，消耗 +15%，轻微火花风险，完全静滞。</TM_AS_Imp_Lightning>
+  <TM_AS_Imp_Gale>疾风以太：消耗 -25%，完全静滞。</TM_AS_Imp_Gale>
+  <TM_AS_Tab_Network>以太网络</TM_AS_Tab_Network>
+  <TM_AS_Net_Header>已连接仓库：{0}</TM_AS_Net_Header>
+  <TM_AS_Net_Summary>本地堆叠：{0}/{1} | 可用传送以太：{2} u</TM_AS_Net_Summary>
+  <TM_AS_Net_Depressurized>请先为该仓库加压，以便在网络间传送物品。</TM_AS_Net_Depressurized>
+  <TM_AS_Net_NoLinks>此管道网络上未连接其他已加压的以太仓库。</TM_AS_Net_NoLinks>
+  <TM_AS_Net_Empty>其他已连接仓库中没有匹配的物品。</TM_AS_Net_Empty>
+  <TM_AS_Net_VaultCount>分布在 {0} 个仓库</TM_AS_Net_VaultCount>
+  <TM_AS_Net_PullOne>1 ({0})</TM_AS_Net_PullOne>
+  <TM_AS_Net_PullStack>{0} ({1})</TM_AS_Net_PullStack>
+  <TM_AS_Net_PullTip>消耗 {1} u 以太将 {0} 件物品传送至此仓库。</TM_AS_Net_PullTip>
+  <TM_AS_Net_PulledMsg>已消耗 {2} u 以太传送 {0}x {1}。</TM_AS_Net_PulledMsg>
+  <TM_AS_Net_Err_Aether>富余以太不足（传送不会中断静滞）。</TM_AS_Net_Err_Aether>
+  <TM_AS_Net_Err_Full>此以太仓库已满。</TM_AS_Net_Err_Full>
+  <TM_AS_Net_Err_Generic>传送失败：物品不可用。</TM_AS_Net_Err_Generic>
+</LanguageData>

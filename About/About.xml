@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>RWoM: Aether Storage</name>
+  <author>HUGINN (RWoM original author: Torann)</author>
+  <packageId>huginn.rwom.aetherstorage</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modVersion>1.7.2.0</modVersion>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>Torann.ARimworldOfMagic</packageId>
+      <displayName>A RimWorld of Magic: Aetheric</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/3823345404</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>huginn.rwom.core</li>
+    <li>Torann.ARimworldOfMagic</li>
+    <li>huginn.rwom.aetherappliances</li>
+    <li>huginn.rwom.integrations</li>
+    <li>adaptive.storage.framework</li>
+    <li>LWM.DeepStorage</li>
+    <li>Ogre.OgreStack</li>
+    <li>Indeed.StackXXL</li>
+  </loadAfter>
+  <description>[h1]RWoM: Aether Storage[/h1]
+Pressurized Aether-powered dimensional storage vaults holding 32, 64, 128, 256, or 512 stacks of items on a single tile.
+
+[h2]Key Features[/h2]
+[list]
+[*][b]5 Vault Tiers[/b] - Aether Vault I (32), II (64), III (128), IV (256), and V (512 stacks), neatly grouped under one Architect dropdown slot.
+[*][b]Solar-flare and EMP immune[/b] - powered directly by pressurized RWoM Aether pipes (no electricity required).
+[*][b]Safe depressurization[/b] - if Aether pressure stops or the vault is switched off, stored items stay safely inside and remain available for withdrawal; only new deposits past the unpowered shelf limit (3 stacks) are paused.
+[*][b]Full stasis preservation[/b] - while pressurized, stored items are sheltered as if under a roof (zero outdoor deterioration), food and corpses never rot, and fertilized eggs do not incubate, hatch, or suffer temperature ruin.
+[*][b]Linked Aether Vault Network (paid transfer)[/b] - pressurized vaults on the same Aether pipe network share an [b]Aether Net[/b] tab with search and pull buttons, and workbenches (piped or within 8 tiles) automatically pull missing bill ingredients across linked vaults for a small Aether fee without ever breaking stasis.
+[*][b]Impurity reactions[/b] - Pure Mana (baseline), Anima Grace (-20% drain), Frost Aether (-15% drain), Gale Aether (-25% drain), Void Haze (+15% bonus stack capacity, +25% drain, leaks haze), Wild Surge (+25% drain, harmless spark risk), Fire Aether (+5% drain, warm glow), Lightning Aether (+5% bonus capacity, +15% drain), Necrotic Miasma (+10% drain, leaks miasma).
+[*][b]High-performance rendering[/b] - hides chaotic 512-stack ground clutter by default and displays a crisp Aether pressure &amp; fill bar directly on the vault.
+[*][b]Storage Ecosystem Ready[/b] - works seamlessly with stack-size multipliers (OgreStack, Stack XXL, etc.) using 64-bit overflow-safe item totals, and integrates with Adaptive Storage Framework, LWM's Deep Storage, Rimfined Storage, RimFactory Evolved, Storage HUD, and popular storage packs via RWoM Integrations.
+[/list]
+
+[h2]Requirements and Languages[/h2]
+[list]
+[*]Requires [b]Harmony[/b] and [b]A RimWorld of Magic: Aetheric[/b] (with IAetherPipeConsumer and Aether Flow enabled).
+[*]Languages (9): English, Russian, Chinese (Simplified), Japanese, Portuguese, Portuguese (Brazilian), Spanish, Turkish, Ukrainian.
+[/list]
+
+[b]License:[/b] BSD 3-Clause (Copyright © 2026 HUGINN)</description>
+  <url>https://github.com/kelnmaari/RWOM-Aether-Storage</url>
+</ModMetaData>

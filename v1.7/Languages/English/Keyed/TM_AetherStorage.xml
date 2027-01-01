@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AS_Inspect_Stacks>Stacks: {0} / {1} ({2} items)</TM_AS_Inspect_Stacks>
+  <TM_AS_Inspect_Aether>Aether: {0} | {1} ({2}/{3})&#10;{4}</TM_AS_Inspect_Aether>
+  <TM_AS_Stasis_Active>Stasis active: sheltered like under a roof; food and corpses do not rot; fertilized eggs do not hatch.</TM_AS_Stasis_Active>
+  <TM_AS_Depressurized_Holding>Depressurized: holding existing items safely; new deposits capped at {0} stacks.</TM_AS_Depressurized_Holding>
+  <TM_AS_Status_Active>Pressurized (Solar-flare immune)</TM_AS_Status_Active>
+  <TM_AS_Status_Unpressurized>No Aether pressure</TM_AS_Status_Unpressurized>
+  <TM_AS_Status_Off>Switched off</TM_AS_Status_Off>
+  <TM_AS_Status_Disabled>Aether Flow disabled</TM_AS_Status_Disabled>
+  <TM_AS_ToggleHideItems>Hide contents</TM_AS_ToggleHideItems>
+  <TM_AS_ToggleHideItemsDesc>Hide stacked items drawn inside this Aether Vault for cleaner visuals and better FPS.</TM_AS_ToggleHideItemsDesc>
+  <TM_AS_Imp_Pure>Pure Mana: 100% capacity, normal drain, full stasis.</TM_AS_Imp_Pure>
+  <TM_AS_Imp_Anima>Anima Grace: -20% drain, full stasis.</TM_AS_Imp_Anima>
+  <TM_AS_Imp_Wild>Wild Surge: +25% drain, harmless spark risk, full stasis.</TM_AS_Imp_Wild>
+  <TM_AS_Imp_Necrotic>Necrotic Miasma: +10% drain, leaks miasma, full stasis.</TM_AS_Imp_Necrotic>
+  <TM_AS_Imp_Void>Void Haze: +15% bonus stack capacity, +25% drain, leaks haze, full stasis.</TM_AS_Imp_Void>
+  <TM_AS_Imp_Fire>Fire Aether: +5% drain, warm glow, full stasis.</TM_AS_Imp_Fire>
+  <TM_AS_Imp_Frost>Frost Aether: -15% drain, icy glow, full stasis.</TM_AS_Imp_Frost>
+  <TM_AS_Imp_Lightning>Lightning Aether: +5% bonus capacity, +15% drain, light spark risk, full stasis.</TM_AS_Imp_Lightning>
+  <TM_AS_Imp_Gale>Gale Aether: -25% drain, full stasis.</TM_AS_Imp_Gale>
+  <TM_AS_Tab_Network>Aether Net</TM_AS_Tab_Network>
+  <TM_AS_Net_Header>Linked Vaults: {0}</TM_AS_Net_Header>
+  <TM_AS_Net_Summary>Local stacks: {0}/{1} | Transfer Aether: {2} u</TM_AS_Net_Summary>
+  <TM_AS_Net_Depressurized>Pressurize this vault to transfer items across the network.</TM_AS_Net_Depressurized>
+  <TM_AS_Net_NoLinks>No other pressurized Aether Vaults are connected to this pipe network.</TM_AS_Net_NoLinks>
+  <TM_AS_Net_Empty>No matching items in other linked vaults.</TM_AS_Net_Empty>
+  <TM_AS_Net_VaultCount>In {0} vault(s)</TM_AS_Net_VaultCount>
+  <TM_AS_Net_PullOne>1 ({0})</TM_AS_Net_PullOne>
+  <TM_AS_Net_PullStack>{0} ({1})</TM_AS_Net_PullStack>
+  <TM_AS_Net_PullTip>Pull {0} item(s) to this vault for {1} u of Aether.</TM_AS_Net_PullTip>
+  <TM_AS_Net_PulledMsg>Transferred {0}x {1} for {2} u of Aether.</TM_AS_Net_PulledMsg>
+  <TM_AS_Net_Err_Aether>Not enough surplus Aether (transfers never break stasis).</TM_AS_Net_Err_Aether>
+  <TM_AS_Net_Err_Full>This Aether Vault is full.</TM_AS_Net_Err_Full>
+  <TM_AS_Net_Err_Generic>Transfer failed: item unavailable.</TM_AS_Net_Err_Generic>
+</LanguageData>

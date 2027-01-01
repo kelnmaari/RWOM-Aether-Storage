@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AS_Inspect_Stacks>Pilas: {0} / {1} ({2} objetos)</TM_AS_Inspect_Stacks>
+  <TM_AS_Inspect_Aether>Éter: {0} | {1} ({2}/{3})&#10;{4}</TM_AS_Inspect_Aether>
+  <TM_AS_Stasis_Active>Estasis activa: protegido como bajo techo; la comida y los cadáveres no se pudren; los huevos fertilizados no eclosionan.</TM_AS_Stasis_Active>
+  <TM_AS_Depressurized_Holding>Despresurizado: los objetos existentes están seguros; nuevos depósitos limitados a {0} pilas.</TM_AS_Depressurized_Holding>
+  <TM_AS_Status_Active>Presurizado (inmune a llamaradas solares)</TM_AS_Status_Active>
+  <TM_AS_Status_Unpressurized>Sin presión de Éter</TM_AS_Status_Unpressurized>
+  <TM_AS_Status_Off>Apagado</TM_AS_Status_Off>
+  <TM_AS_Status_Disabled>Flujo de Éter desactivado</TM_AS_Status_Disabled>
+  <TM_AS_ToggleHideItems>Ocultar contenido</TM_AS_ToggleHideItems>
+  <TM_AS_ToggleHideItemsDesc>Oculta las pilas dibujadas dentro de esta Cámara de Éter para un aspecto limpio y mejor FPS.</TM_AS_ToggleHideItemsDesc>
+  <TM_AS_Imp_Pure>Maná Puro: 100% capacidad, consumo normal, estasis total.</TM_AS_Imp_Pure>
+  <TM_AS_Imp_Anima>Gracia Anima: -20% consumo, estasis total.</TM_AS_Imp_Anima>
+  <TM_AS_Imp_Wild>Oleada Salvaje: +25% consumo, riesgo de chispas inofensivas, estasis total.</TM_AS_Imp_Wild>
+  <TM_AS_Imp_Necrotic>Miasma Necrótico: +10% consumo, filtra miasma, estasis total.</TM_AS_Imp_Necrotic>
+  <TM_AS_Imp_Void>Bruma del Vacío: +15% capacidad extra, +25% consumo, filtra bruma, estasis total.</TM_AS_Imp_Void>
+  <TM_AS_Imp_Fire>Éter de Fuego: +5% consumo, brillo cálido, estasis total.</TM_AS_Imp_Fire>
+  <TM_AS_Imp_Frost>Éter de Escarcha: -15% consumo, brillo helado, estasis total.</TM_AS_Imp_Frost>
+  <TM_AS_Imp_Lightning>Éter de Rayo: +5% capacidad extra, +15% consumo, ligero riesgo de chispas, estasis total.</TM_AS_Imp_Lightning>
+  <TM_AS_Imp_Gale>Éter de Vendaval: -25% consumo, estasis total.</TM_AS_Imp_Gale>
+  <TM_AS_Tab_Network>Red de Éter</TM_AS_Tab_Network>
+  <TM_AS_Net_Header>Cámaras vinculadas: {0}</TM_AS_Net_Header>
+  <TM_AS_Net_Summary>Pilas locales: {0}/{1} | Éter disp.: {2} u</TM_AS_Net_Summary>
+  <TM_AS_Net_Depressurized>Presuriza esta cámara para transferir objetos por la red.</TM_AS_Net_Depressurized>
+  <TM_AS_Net_NoLinks>No hay otras Cámaras de Éter presurizadas conectadas a esta red.</TM_AS_Net_NoLinks>
+  <TM_AS_Net_Empty>No hay objetos coincidentes en otras cámaras vinculadas.</TM_AS_Net_Empty>
+  <TM_AS_Net_VaultCount>En {0} cámara(s)</TM_AS_Net_VaultCount>
+  <TM_AS_Net_PullOne>1 ({0})</TM_AS_Net_PullOne>
+  <TM_AS_Net_PullStack>{0} ({1})</TM_AS_Net_PullStack>
+  <TM_AS_Net_PullTip>Traer {0} objeto(s) a esta cámara por {1} u de Éter.</TM_AS_Net_PullTip>
+  <TM_AS_Net_PulledMsg>Transferido {0}x {1} por {2} u de Éter.</TM_AS_Net_PulledMsg>
+  <TM_AS_Net_Err_Aether>Éter excedente insuficiente (la estasis no se interrumpe).</TM_AS_Net_Err_Aether>
+  <TM_AS_Net_Err_Full>Esta Cámara de Éter está llena.</TM_AS_Net_Err_Full>
+  <TM_AS_Net_Err_Generic>Transferencia fallida: objeto no disponible.</TM_AS_Net_Err_Generic>
+</LanguageData>

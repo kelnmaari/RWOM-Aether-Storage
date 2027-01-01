@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AS_Inspect_Stacks>スタック: {0} / {1}（合計 {2} 個）</TM_AS_Inspect_Stacks>
+  <TM_AS_Inspect_Aether>エーテル: {0} | {1} ({2}/{3})&#10;{4}</TM_AS_Inspect_Aether>
+  <TM_AS_Stasis_Active>ステイシス稼働中: 屋根下と同等の保護。食料・死体は腐らず、有精卵は孵化しなくなります。</TM_AS_Stasis_Active>
+  <TM_AS_Depressurized_Holding>減圧中: 保管品は安全に保持されます。新規搬入は {0} スタックまでに制限されます。</TM_AS_Depressurized_Holding>
+  <TM_AS_Status_Active>加圧中（太陽フレア耐性）</TM_AS_Status_Active>
+  <TM_AS_Status_Unpressurized>エーテル圧なし</TM_AS_Status_Unpressurized>
+  <TM_AS_Status_Off>電源オフ</TM_AS_Status_Off>
+  <TM_AS_Status_Disabled>Aether Flow 無効</TM_AS_Status_Disabled>
+  <TM_AS_ToggleHideItems>中身を非表示</TM_AS_ToggleHideItems>
+  <TM_AS_ToggleHideItemsDesc>見栄えとFPS向上のため、エーテル保管庫内のスタック描画を非表示にします。</TM_AS_ToggleHideItemsDesc>
+  <TM_AS_Imp_Pure>純粋マナ: 容量100%、通常消費、完全ステイシス。</TM_AS_Imp_Pure>
+  <TM_AS_Imp_Anima>アニマの恩寵: 消費-20%、完全ステイシス。</TM_AS_Imp_Anima>
+  <TM_AS_Imp_Wild>ワイルドサージ: 消費+25%、無害なスパークの恐れ、完全ステイシス。</TM_AS_Imp_Wild>
+  <TM_AS_Imp_Necrotic>ネクロ瘴気: 消費+10%、瘴気が漏れ出す、完全ステイシス。</TM_AS_Imp_Necrotic>
+  <TM_AS_Imp_Void>虚空の靄: 容量+15%、消費+25%、靄が漏れ出す、完全ステイシス。</TM_AS_Imp_Void>
+  <TM_AS_Imp_Fire>炎エーテル: 消費+5%、暖かい光、完全ステイシス。</TM_AS_Imp_Fire>
+  <TM_AS_Imp_Frost>氷エーテル: 消費-15%、氷色の光、完全ステイシス。</TM_AS_Imp_Frost>
+  <TM_AS_Imp_Lightning>雷エーテル: 容量+5%、消費+15%、軽微なスパークの恐れ、完全ステイシス。</TM_AS_Imp_Lightning>
+  <TM_AS_Imp_Gale>疾風エーテル: 消費-25%、完全ステイシス。</TM_AS_Imp_Gale>
+  <TM_AS_Tab_Network>エーテル網</TM_AS_Tab_Network>
+  <TM_AS_Net_Header>接続済み保管庫: {0}</TM_AS_Net_Header>
+  <TM_AS_Net_Summary>ここ: {0}/{1} スタック | 転送用エーテル: {2} u</TM_AS_Net_Summary>
+  <TM_AS_Net_Depressurized>ネットワーク転送には、この保管庫を加圧してください。</TM_AS_Net_Depressurized>
+  <TM_AS_Net_NoLinks>このパイプ網に他の加圧済みエーテル保管庫はありません。</TM_AS_Net_NoLinks>
+  <TM_AS_Net_Empty>他の接続済み保管庫に該当アイテムがありません。</TM_AS_Net_Empty>
+  <TM_AS_Net_VaultCount>{0} 個の保管庫</TM_AS_Net_VaultCount>
+  <TM_AS_Net_PullOne>1 ({0})</TM_AS_Net_PullOne>
+  <TM_AS_Net_PullStack>{0} ({1})</TM_AS_Net_PullStack>
+  <TM_AS_Net_PullTip>エーテル {1} u を消費して {0} 個をここに転送します。</TM_AS_Net_PullTip>
+  <TM_AS_Net_PulledMsg>エーテル {2} u で {0}x {1} を転送しました。</TM_AS_Net_PulledMsg>
+  <TM_AS_Net_Err_Aether>余剰エーテルが不足しています（ステイシスは維持されます）。</TM_AS_Net_Err_Aether>
+  <TM_AS_Net_Err_Full>このエーテル保管庫は満杯です。</TM_AS_Net_Err_Full>
+  <TM_AS_Net_Err_Generic>転送失敗: アイテムが見つかりません。</TM_AS_Net_Err_Generic>
+</LanguageData>

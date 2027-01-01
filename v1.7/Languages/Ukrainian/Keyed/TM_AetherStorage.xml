@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AS_Inspect_Stacks>Стеків: {0} / {1} ({2} шт.)</TM_AS_Inspect_Stacks>
+  <TM_AS_Inspect_Aether>Ефір: {0} | {1} ({2}/{3})&#10;{4}</TM_AS_Inspect_Aether>
+  <TM_AS_Stasis_Active>Стазис активний: захист як під дахом; їжа й трупи не псуються; запліднені яйця не вилуплюються.</TM_AS_Stasis_Active>
+  <TM_AS_Depressurized_Holding>Немає тиску: наявні предмети безпечно збережені; нові вкладення обмежені {0} стеками.</TM_AS_Depressurized_Holding>
+  <TM_AS_Status_Active>Під тиском (імунітет до спалахів)</TM_AS_Status_Active>
+  <TM_AS_Status_Unpressurized>Немає тиску ефіру</TM_AS_Status_Unpressurized>
+  <TM_AS_Status_Off>Вимкнено</TM_AS_Status_Off>
+  <TM_AS_Status_Disabled>Система Aether Flow вимкнена</TM_AS_Status_Disabled>
+  <TM_AS_ToggleHideItems>Приховувати вміст</TM_AS_ToggleHideItems>
+  <TM_AS_ToggleHideItemsDesc>Приховує відображення стеків усередині ефірного сховища для чистого вигляду та кращого FPS.</TM_AS_ToggleHideItemsDesc>
+  <TM_AS_Imp_Pure>Чиста мана: 100% місткість, звичайна витрата, повний стазис.</TM_AS_Imp_Pure>
+  <TM_AS_Imp_Anima>Благодать Аніми: -20% витрата, повний стазис.</TM_AS_Imp_Anima>
+  <TM_AS_Imp_Wild>Дикий сплеск: +25% витрата, ризик нешкідливих іскор, повний стазис.</TM_AS_Imp_Wild>
+  <TM_AS_Imp_Necrotic>Некротичні міазми: +10% витрата, витік міазм, повний стазис.</TM_AS_Imp_Necrotic>
+  <TM_AS_Imp_Void>Імла Порожнечі: +15% дод. місткість, +25% витрата, витік імли, повний стазис.</TM_AS_Imp_Void>
+  <TM_AS_Imp_Fire>Ефір вогню: +5% витрата, тепле світіння, повний стазис.</TM_AS_Imp_Fire>
+  <TM_AS_Imp_Frost>Ефір льоду: -15% витрата, крижане світіння, повний стазис.</TM_AS_Imp_Frost>
+  <TM_AS_Imp_Lightning>Ефір блискавки: +5% дод. місткість, +15% витрата, легкий ризик іскор, повний стазис.</TM_AS_Imp_Lightning>
+  <TM_AS_Imp_Gale>Ефір бурі: -25% витрата, повний стазис.</TM_AS_Imp_Gale>
+  <TM_AS_Tab_Network>Ефір-мережа</TM_AS_Tab_Network>
+  <TM_AS_Net_Header>Пов'язані сховища: {0}</TM_AS_Net_Header>
+  <TM_AS_Net_Summary>Місцевих стеків: {0}/{1} | Ефір для перенесення: {2} од.</TM_AS_Net_Summary>
+  <TM_AS_Net_Depressurized>Подайте ефір у це сховище, щоб переносити предмети мережею.</TM_AS_Net_Depressurized>
+  <TM_AS_Net_NoLinks>До цієї мережі труб не підключено інших заживлених ефірних сховищ.</TM_AS_Net_NoLinks>
+  <TM_AS_Net_Empty>В інших пов'язаних сховищах немає відповідних предметів.</TM_AS_Net_Empty>
+  <TM_AS_Net_VaultCount>У сховищах: {0}</TM_AS_Net_VaultCount>
+  <TM_AS_Net_PullOne>1 ({0})</TM_AS_Net_PullOne>
+  <TM_AS_Net_PullStack>{0} ({1})</TM_AS_Net_PullStack>
+  <TM_AS_Net_PullTip>Перенести {0} шт. сюди за {1} од. ефіру.</TM_AS_Net_PullTip>
+  <TM_AS_Net_PulledMsg>Перенесено {0}x {1} за {2} од. ефіру.</TM_AS_Net_PulledMsg>
+  <TM_AS_Net_Err_Aether>Недостатньо вільного ефіру (перенесення не зриває стазис).</TM_AS_Net_Err_Aether>
+  <TM_AS_Net_Err_Full>Це ефірне сховище заповнене.</TM_AS_Net_Err_Full>
+  <TM_AS_Net_Err_Generic>Не вдалося перенести: предмет недоступний.</TM_AS_Net_Err_Generic>
+</LanguageData>

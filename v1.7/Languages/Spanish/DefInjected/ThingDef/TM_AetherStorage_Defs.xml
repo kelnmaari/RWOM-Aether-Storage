@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AS_Vault_32.label>cámara de éter I (32)</TM_AS_Vault_32.label>
+  <TM_AS_Vault_32.description>Una cámara de Éter presurizada compacta que pliega el espacio para guardar hasta 32 pilas en una sola casilla. Alimentada por tuberías de Éter de RWoM e inmune a llamaradas solares y PEM. Los objetos permanecen seguros si baja la presión.</TM_AS_Vault_32.description>
+  <TM_AS_Vault_64.label>cámara de éter II (64)</TM_AS_Vault_64.label>
+  <TM_AS_Vault_64.description>Una cámara de Éter reforzada con colectores dobles capaz de guardar hasta 64 pilas en una sola casilla. Inmune a llamaradas solares y PEM. Los objetos permanecen seguros si baja la presión.</TM_AS_Vault_64.description>
+  <TM_AS_Vault_128.label>cámara de éter III (128)</TM_AS_Vault_128.label>
+  <TM_AS_Vault_128.description>Una cámara pesada de compresión espacial de Éter que almacena hasta 128 pilas en una sola casilla. Inmune a llamaradas solares y PEM. Los objetos permanecen seguros si baja la presión.</TM_AS_Vault_128.description>
+  <TM_AS_Vault_256.label>cámara de éter IV (256)</TM_AS_Vault_256.label>
+  <TM_AS_Vault_256.description>Una cámara de estasis maestra de alta capacidad que guarda hasta 256 pilas en una sola casilla. Inmune a llamaradas solares y PEM. Los objetos permanecen seguros si baja la presión.</TM_AS_Vault_256.description>
+  <TM_AS_Vault_512.label>cámara de éter V (512)</TM_AS_Vault_512.label>
+  <TM_AS_Vault_512.description>Una cámara teseracto de archimago que sostiene una dimensión de bolsillo para almacenar hasta 512 pilas en una sola casilla. Inmune a llamaradas solares y PEM. Los objetos permanecen seguros si baja la presión.</TM_AS_Vault_512.description>
+</LanguageData>

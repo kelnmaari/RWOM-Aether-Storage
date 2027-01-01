@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AS_Vault_32.label>エーテル保管庫 I (32)</TM_AS_Vault_32.label>
+  <TM_AS_Vault_32.description>空間を折りたたんで1マスに最大32スタックのアイテムを収納する小型の加圧式エーテル保管庫。RWoMエーテルパイプで稼働し、太陽フレアとEMPに完全耐性があります。減圧時も保管品は安全です。</TM_AS_Vault_32.description>
+  <TM_AS_Vault_64.label>エーテル保管庫 II (64)</TM_AS_Vault_64.label>
+  <TM_AS_Vault_64.description>二重収容マニホールドを備え、1マスに最大64スタック収納する強化エーテル保管庫。太陽フレアとEMPに完全耐性があります。減圧時も保管品は安全です。</TM_AS_Vault_64.description>
+  <TM_AS_Vault_128.label>エーテル保管庫 III (128)</TM_AS_Vault_128.label>
+  <TM_AS_Vault_128.description>1マスに最大128スタックを収納する重装甲の空間圧縮エーテル保管庫。太陽フレアとEMPに完全耐性があります。減圧時も保管品は安全です。</TM_AS_Vault_128.description>
+  <TM_AS_Vault_256.label>エーテル保管庫 IV (256)</TM_AS_Vault_256.label>
+  <TM_AS_Vault_256.description>1マスに最大256スタックを収納する大容量マスターステイシス保管庫。太陽フレアとEMPに完全耐性があります。減圧時も保管品は安全です。</TM_AS_Vault_256.description>
+  <TM_AS_Vault_512.label>エーテル保管庫 V (512)</TM_AS_Vault_512.label>
+  <TM_AS_Vault_512.description>ポケットディメンションを内包し、1マスに最大512スタックを収納する大魔導師のテッセラクト保管庫。太陽フレアとEMPに完全耐性があります。減圧時も保管品は安全です。</TM_AS_Vault_512.description>
+</LanguageData>

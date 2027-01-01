@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AS_Vault_32.label>以太仓库 I (32)</TM_AS_Vault_32.label>
+  <TM_AS_Vault_32.description>紧凑的加压以太仓库，通过折叠空间在单格内最多存放 32 组物品。由 RWoM 以太管道供能，免疫太阳耀斑和 EMP。失压时现有物品会安全保留在内。</TM_AS_Vault_32.description>
+  <TM_AS_Vault_64.label>以太仓库 II (64)</TM_AS_Vault_64.label>
+  <TM_AS_Vault_64.description>配备双约束管路的强化以太仓库，单格最多存放 64 组物品。免疫太阳耀斑和 EMP。失压时现有物品会安全保留在内。</TM_AS_Vault_64.description>
+  <TM_AS_Vault_128.label>以太仓库 III (128)</TM_AS_Vault_128.label>
+  <TM_AS_Vault_128.description>重型空间压缩以太仓库，单格最多存放 128 组物品。免疫太阳耀斑和 EMP。失压时现有物品会安全保留在内。</TM_AS_Vault_128.description>
+  <TM_AS_Vault_256.label>以太仓库 IV (256)</TM_AS_Vault_256.label>
+  <TM_AS_Vault_256.description>大容量大师级静滞以太仓库，单格最多存放 256 组物品。免疫太阳耀斑和 EMP。失压时现有物品会安全保留在内。</TM_AS_Vault_256.description>
+  <TM_AS_Vault_512.label>以太仓库 V (512)</TM_AS_Vault_512.label>
+  <TM_AS_Vault_512.description>大法师巅峰杰作——超立方体口袋维度仓库，单格最多存放 512 组物品。免疫太阳耀斑和 EMP。失压时现有物品会安全保留在内。</TM_AS_Vault_512.description>
+</LanguageData>

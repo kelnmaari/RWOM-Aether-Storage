@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AS_Inspect_Stacks>Yığın: {0} / {1} ({2} eşya)</TM_AS_Inspect_Stacks>
+  <TM_AS_Inspect_Aether>Eter: {0} | {1} ({2}/{3})&#10;{4}</TM_AS_Inspect_Aether>
+  <TM_AS_Stasis_Active>Staz aktif: çatı altındaymış gibi korunur; yiyecekler ve cesetler bozulmaz; döllenmiş yumurtalar çatlamaz.</TM_AS_Stasis_Active>
+  <TM_AS_Depressurized_Holding>Basınçsız: mevcut eşyalar güvenle korunur; yeni bırakmalar {0} yığınla sınırlıdır.</TM_AS_Depressurized_Holding>
+  <TM_AS_Status_Active>Basınçlı (güneş patlamasına bağışık)</TM_AS_Status_Active>
+  <TM_AS_Status_Unpressurized>Eter basıncı yok</TM_AS_Status_Unpressurized>
+  <TM_AS_Status_Off>Kapalı</TM_AS_Status_Off>
+  <TM_AS_Status_Disabled>Eter Akışı devre dışı</TM_AS_Status_Disabled>
+  <TM_AS_ToggleHideItems>İçeriği gizle</TM_AS_ToggleHideItems>
+  <TM_AS_ToggleHideItemsDesc>Daha temiz görünüm ve yüksek FPS için bu Eter Mahzenindeki yığın çizimini gizler.</TM_AS_ToggleHideItemsDesc>
+  <TM_AS_Imp_Pure>Saf Mana: %100 kapasite, normal tüketim, tam staz.</TM_AS_Imp_Pure>
+  <TM_AS_Imp_Anima>Anima Lütfu: -%20 tüketim, tam staz.</TM_AS_Imp_Anima>
+  <TM_AS_Imp_Wild>Vahşi Dalga: +%25 tüketim, zararsız kıvılcım riski, tam staz.</TM_AS_Imp_Wild>
+  <TM_AS_Imp_Necrotic>Nekrotik Miyazma: +%10 tüketim, miyazma sızdırır, tam staz.</TM_AS_Imp_Necrotic>
+  <TM_AS_Imp_Void>Hiçlik Sisi: +%15 ek kapasite, +%25 tüketim, sis sızdırır, tam staz.</TM_AS_Imp_Void>
+  <TM_AS_Imp_Fire>Ateş Eteri: +%5 tüketim, sıcak ışıltı, tam staz.</TM_AS_Imp_Fire>
+  <TM_AS_Imp_Frost>Buz Eteri: -%15 tüketim, buzlu ışıltı, tam staz.</TM_AS_Imp_Frost>
+  <TM_AS_Imp_Lightning>Yıldırım Eteri: +%5 ek kapasite, +%15 tüketim, hafif kıvılcım riski, tam staz.</TM_AS_Imp_Lightning>
+  <TM_AS_Imp_Gale>Fırtına Eteri: -%25 tüketim, tam staz.</TM_AS_Imp_Gale>
+  <TM_AS_Tab_Network>Eter Ağı</TM_AS_Tab_Network>
+  <TM_AS_Net_Header>Bağlı mahzenler: {0}</TM_AS_Net_Header>
+  <TM_AS_Net_Summary>Yerel yığın: {0}/{1} | Aktarım Eteri: {2} u</TM_AS_Net_Summary>
+  <TM_AS_Net_Depressurized>Ağ üzerinden aktarım için bu mahzeni basınçlandırın.</TM_AS_Net_Depressurized>
+  <TM_AS_Net_NoLinks>Bu boru ağına bağlı başka basınçlı Eter Mahzeni yok.</TM_AS_Net_NoLinks>
+  <TM_AS_Net_Empty>Diğer bağlı mahzenlerde eşleşen eşya yok.</TM_AS_Net_Empty>
+  <TM_AS_Net_VaultCount>{0} mahzende</TM_AS_Net_VaultCount>
+  <TM_AS_Net_PullOne>1 ({0})</TM_AS_Net_PullOne>
+  <TM_AS_Net_PullStack>{0} ({1})</TM_AS_Net_PullStack>
+  <TM_AS_Net_PullTip>{1} u Eter karşılığında bu mahzene {0} eşya aktar.</TM_AS_Net_PullTip>
+  <TM_AS_Net_PulledMsg>{2} u Eter karşılığında {0}x {1} aktarıldı.</TM_AS_Net_PulledMsg>
+  <TM_AS_Net_Err_Aether>Yeterli fazla Eter yok (staz bozulmaz).</TM_AS_Net_Err_Aether>
+  <TM_AS_Net_Err_Full>Bu Eter Mahzeni dolu.</TM_AS_Net_Err_Full>
+  <TM_AS_Net_Err_Generic>Aktarım başarısız: eşya kullanılamıyor.</TM_AS_Net_Err_Generic>
+</LanguageData>

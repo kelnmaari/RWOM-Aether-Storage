@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AS_Inspect_Stacks>Стаков: {0} / {1} ({2} шт.)</TM_AS_Inspect_Stacks>
+  <TM_AS_Inspect_Aether>Эфир: {0} | {1} ({2}/{3})&#10;{4}</TM_AS_Inspect_Aether>
+  <TM_AS_Stasis_Active>Стазис активен: защита как под крышей; еда и трупы не портятся; оплодотворённые яйца не вылупляются.</TM_AS_Stasis_Active>
+  <TM_AS_Depressurized_Holding>Нет давления: предметы безопасно сохраняются; новые вложения ограничены {0} стаками.</TM_AS_Depressurized_Holding>
+  <TM_AS_Status_Active>Под давлением (иммунитет к вспышкам)</TM_AS_Status_Active>
+  <TM_AS_Status_Unpressurized>Нет давления эфира</TM_AS_Status_Unpressurized>
+  <TM_AS_Status_Off>Выключено</TM_AS_Status_Off>
+  <TM_AS_Status_Disabled>Система Aether Flow отключена</TM_AS_Status_Disabled>
+  <TM_AS_ToggleHideItems>Скрывать содержимое</TM_AS_ToggleHideItems>
+  <TM_AS_ToggleHideItemsDesc>Скрывает отрисовку стаков внутри эфирного хранилища для чистого вида и высокого FPS.</TM_AS_ToggleHideItemsDesc>
+  <TM_AS_Imp_Pure>Чистая мана: 100% вместимость, обычный расход, полный стазис.</TM_AS_Imp_Pure>
+  <TM_AS_Imp_Anima>Благодать Анимы: -20% расход, полный стазис.</TM_AS_Imp_Anima>
+  <TM_AS_Imp_Wild>Дикий всплеск: +25% расход, риск безвредных искр, полный стазис.</TM_AS_Imp_Wild>
+  <TM_AS_Imp_Necrotic>Некротические миазмы: +10% расход, утечка миазм, полный стазис.</TM_AS_Imp_Necrotic>
+  <TM_AS_Imp_Void>Дымка Пустоты: +15% доп. вместимость, +25% расход, утечка дымки, полный стазис.</TM_AS_Imp_Void>
+  <TM_AS_Imp_Fire>Эфир огня: +5% расход, тёплое свечение, полный стазис.</TM_AS_Imp_Fire>
+  <TM_AS_Imp_Frost>Эфир льда: -15% расход, ледяное свечение, полный стазис.</TM_AS_Imp_Frost>
+  <TM_AS_Imp_Lightning>Эфир молнии: +5% доп. вместимость, +15% расход, лёгкий риск искр, полный стазис.</TM_AS_Imp_Lightning>
+  <TM_AS_Imp_Gale>Эфир бури: -25% расход, полный стазис.</TM_AS_Imp_Gale>
+  <TM_AS_Tab_Network>Эфир-сеть</TM_AS_Tab_Network>
+  <TM_AS_Net_Header>Связанные хранилища: {0}</TM_AS_Net_Header>
+  <TM_AS_Net_Summary>Местных стаков: {0}/{1} | Эфир для переноса: {2} ед.</TM_AS_Net_Summary>
+  <TM_AS_Net_Depressurized>Подайте эфир в это хранилище, чтобы переносить предметы по сети.</TM_AS_Net_Depressurized>
+  <TM_AS_Net_NoLinks>К этой сети труб не подключены другие запитанные эфирные хранилища.</TM_AS_Net_NoLinks>
+  <TM_AS_Net_Empty>В других связанных хранилищах нет подходящих предметов.</TM_AS_Net_Empty>
+  <TM_AS_Net_VaultCount>В хранилищах: {0}</TM_AS_Net_VaultCount>
+  <TM_AS_Net_PullOne>1 ({0})</TM_AS_Net_PullOne>
+  <TM_AS_Net_PullStack>{0} ({1})</TM_AS_Net_PullStack>
+  <TM_AS_Net_PullTip>Перенести {0} шт. сюда за {1} ед. эфира.</TM_AS_Net_PullTip>
+  <TM_AS_Net_PulledMsg>Перенесено {0}x {1} за {2} ед. эфира.</TM_AS_Net_PulledMsg>
+  <TM_AS_Net_Err_Aether>Недостаточно свободного эфира (перенос не срывает стазис).</TM_AS_Net_Err_Aether>
+  <TM_AS_Net_Err_Full>Это эфирное хранилище заполнено.</TM_AS_Net_Err_Full>
+  <TM_AS_Net_Err_Generic>Не удалось перенести: предмет недоступен.</TM_AS_Net_Err_Generic>
+</LanguageData>

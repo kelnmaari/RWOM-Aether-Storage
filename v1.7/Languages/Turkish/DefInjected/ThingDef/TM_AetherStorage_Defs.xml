@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AS_Vault_32.label>eter mahzeni I (32)</TM_AS_Vault_32.label>
+  <TM_AS_Vault_32.description>Tek bir karede 32 eşya yığınına kadar saklamak için uzayı büken kompakt basınçlı Eter mahzeni. RWoM Eter borularıyla çalışır ve güneş patlamaları ile EMP'ye bağışıktır. Basınç düşerse eşyalar güvenle içeride kalır.</TM_AS_Vault_32.description>
+  <TM_AS_Vault_64.label>eter mahzeni II (64)</TM_AS_Vault_64.label>
+  <TM_AS_Vault_64.description>Çift muhafaza manifolduna sahip, tek karede 64 eşya yığınına kadar tutabilen güçlendirilmiş Eter mahzeni. Güneş patlamaları ve EMP'ye bağışıktır. Basınç düşerse eşyalar güvenle içeride kalır.</TM_AS_Vault_64.description>
+  <TM_AS_Vault_128.label>eter mahzeni III (128)</TM_AS_Vault_128.label>
+  <TM_AS_Vault_128.description>Tek karede 128 eşya yığınına kadar depolayan ağır uzamsal sıkıştırmalı Eter mahzeni. Güneş patlamaları ve EMP'ye bağışıktır. Basınç düşerse eşyalar güvenle içeride kalır.</TM_AS_Vault_128.description>
+  <TM_AS_Vault_256.label>eter mahzeni IV (256)</TM_AS_Vault_256.label>
+  <TM_AS_Vault_256.description>Tek karede 256 eşya yığınına kadar saklayan yüksek kapasiteli usta staz Eter mahzeni. Güneş patlamaları ve EMP'ye bağışıktır. Basınç düşerse eşyalar güvenle içeride kalır.</TM_AS_Vault_256.description>
+  <TM_AS_Vault_512.label>eter mahzeni V (512)</TM_AS_Vault_512.label>
+  <TM_AS_Vault_512.description>Tek karede 512 eşya yığınına kadar tutabilen devasa bir cep boyutunu askıda tutan başbüyücü teserakt mahzeni. Güneş patlamaları ve EMP'ye bağışıktır. Basınç düşerse eşyalar güvenle içeride kalır.</TM_AS_Vault_512.description>
+</LanguageData>

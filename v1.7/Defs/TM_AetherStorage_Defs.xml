@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ==================== Dropdown Group (lives inside RWoM Architect tab) ==================== -->
+
+  <DesignatorDropdownGroupDef>
+    <defName>TM_AS_DD_Vaults</defName>
+    <label>aether vaults</label>
+  </DesignatorDropdownGroupDef>
+
+  <!-- ==================== Shared Abstract Base ==================== -->
+
+  <ThingDef Name="TM_AS_VaultBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>TorannMagic.AetherStorage.Building_AetherStorage</thingClass>
+    <designatorDropdown>TM_AS_DD_Vaults</designatorDropdown>
+    <designationCategory>TM_RWoM</designationCategory>
+    <category>Building</category>
+    <size>(1,1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <pathCostIgnoreRepeat>true</pathCostIgnoreRepeat>
+    <fillPercent>0.55</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.35</staticSunShadowHeight>
+    <surfaceType>Item</surfaceType>
+    <canOverlapZones>false</canOverlapZones>
+    <drawGUIOverlay>false</drawGUIOverlay>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <tickerType>Normal</tickerType>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <constructEffect>ConstructMetal</constructEffect>
+    <repairEffect>Repair</repairEffect>
+    <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
+    <filthLeaving>Filth_RubbleBuilding</filthLeaving>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+      <li>TorannMagic.AetherStorage.ITab_AetherNetwork</li>
+    </inspectorTabs>
+    <building>
+      <storageGroupTag>Shelf</storageGroupTag>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <blueprintClass>Blueprint_Storage</blueprintClass>
+      <fixedStorageSettings>
+        <filter>
+          <disallowNotEverStorable>true</disallowNotEverStorable>
+          <categories>
+            <li>Root</li>
+          </categories>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <disallowNotEverStorable>true</disallowNotEverStorable>
+          <categories>
+            <li>Root</li>
+          </categories>
+          <disallowedCategories>
+            <li>Corpses</li>
+            <li>Chunks</li>
+          </disallowedCategories>
+        </filter>
+      </defaultStorageSettings>
+      <paintable>true</paintable>
+    </building>
+    <researchPrerequisites>
+      <li>TM_AetherEngineering</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- ==================== Tier 1: 32 Stacks ==================== -->
+
+  <ThingDef ParentName="TM_AS_VaultBase">
+    <defName>TM_AS_Vault_32</defName>
+    <label>aether vault I (32)</label>
+    <description>A compact pressurized Aether storage vault that folds space to hold up to 32 item stacks on a single tile. Powered by RWoM Aether pipes and immune to solar flares and EMP. Existing items remain safely inside if pressure drops.</description>
+    <graphicData>
+      <texPath>Buildings/AetherStorage/AetherVault_32</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.18,1.18)</drawSize>
+      <drawRotated>false</drawRotated>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <costList>
+      <Steel>60</Steel>
+      <RawMagicyte>15</RawMagicyte>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <WorkToBuild>1800</WorkToBuild>
+      <MaxHitPoints>220</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>0</Beauty>
+      <Mass>18</Mass>
+    </statBases>
+    <building>
+      <maxItemsInCell>32</maxItemsInCell>
+    </building>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(94,200,255,0)</glowColor>
+      </li>
+      <li Class="TorannMagic.AetherStorage.CompProperties_AetherStorage">
+        <baseMaxStacks>32</baseMaxStacks>
+        <unpoweredMaxStacks>3</unpoweredMaxStacks>
+        <maxBufferUnits>40</maxBufferUnits>
+        <baseDrainPerSecond>0.04</baseDrainPerSecond>
+        <standbyDrainFraction>0.25</standbyDrainFraction>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ==================== Tier 2: 64 Stacks ==================== -->
+
+  <ThingDef ParentName="TM_AS_VaultBase">
+    <defName>TM_AS_Vault_64</defName>
+    <label>aether vault II (64)</label>
+    <description>A reinforced pressurized Aether vault with dual containment manifolds holding up to 64 item stacks on a single tile. Solar-flare and EMP immune. Existing items remain safely inside if pressure drops.</description>
+    <graphicData>
+      <texPath>Buildings/AetherStorage/AetherVault_64</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.20,1.20)</drawSize>
+      <drawRotated>false</drawRotated>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <costList>
+      <Steel>100</Steel>
+      <RawMagicyte>30</RawMagicyte>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <WorkToBuild>2800</WorkToBuild>
+      <MaxHitPoints>280</MaxHitPoints>
+      <Flammability>0.15</Flammability>
+      <Beauty>1</Beauty>
+      <Mass>24</Mass>
+    </statBases>
+    <building>
+      <maxItemsInCell>64</maxItemsInCell>
+    </building>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(94,200,255,0)</glowColor>
+      </li>
+      <li Class="TorannMagic.AetherStorage.CompProperties_AetherStorage">
+        <baseMaxStacks>64</baseMaxStacks>
+        <unpoweredMaxStacks>3</unpoweredMaxStacks>
+        <maxBufferUnits>60</maxBufferUnits>
+        <baseDrainPerSecond>0.07</baseDrainPerSecond>
+        <standbyDrainFraction>0.22</standbyDrainFraction>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ==================== Tier 3: 128 Stacks ==================== -->
+
+  <ThingDef ParentName="TM_AS_VaultBase">
+    <defName>TM_AS_Vault_128</defName>
+    <label>aether vault III (128)</label>
+    <description>A heavy spatial-compression Aether vault storing up to 128 item stacks on a single tile. Solar-flare and EMP immune. Existing items remain safely inside if pressure drops.</description>
+    <graphicData>
+      <texPath>Buildings/AetherStorage/AetherVault_128</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.24,1.24)</drawSize>
+      <drawRotated>false</drawRotated>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <costList>
+      <Steel>140</Steel>
+      <Plasteel>15</Plasteel>
+      <RawMagicyte>50</RawMagicyte>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <WorkToBuild>4000</WorkToBuild>
+      <MaxHitPoints>360</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <Beauty>2</Beauty>
+      <Mass>30</Mass>
+    </statBases>
+    <building>
+      <maxItemsInCell>128</maxItemsInCell>
+    </building>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(94,200,255,0)</glowColor>
+      </li>
+      <li Class="TorannMagic.AetherStorage.CompProperties_AetherStorage">
+        <baseMaxStacks>128</baseMaxStacks>
+        <unpoweredMaxStacks>3</unpoweredMaxStacks>
+        <maxBufferUnits>90</maxBufferUnits>
+        <baseDrainPerSecond>0.10</baseDrainPerSecond>
+        <standbyDrainFraction>0.20</standbyDrainFraction>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ==================== Tier 4: 256 Stacks ==================== -->
+
+  <ThingDef ParentName="TM_AS_VaultBase">
+    <defName>TM_AS_Vault_256</defName>
+    <label>aether vault IV (256)</label>
+    <description>A high-capacity master stasis Aether vault holding up to 256 item stacks on a single tile. Solar-flare and EMP immune. Existing items remain safely inside if pressure drops.</description>
+    <graphicData>
+      <texPath>Buildings/AetherStorage/AetherVault_256</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.28,1.28)</drawSize>
+      <drawRotated>false</drawRotated>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <costList>
+      <Steel>180</Steel>
+      <Plasteel>40</Plasteel>
+      <RawMagicyte>80</RawMagicyte>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <WorkToBuild>5600</WorkToBuild>
+      <MaxHitPoints>450</MaxHitPoints>
+      <Flammability>0.05</Flammability>
+      <Beauty>3</Beauty>
+      <Mass>38</Mass>
+    </statBases>
+    <building>
+      <maxItemsInCell>256</maxItemsInCell>
+    </building>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(94,200,255,0)</glowColor>
+      </li>
+      <li Class="TorannMagic.AetherStorage.CompProperties_AetherStorage">
+        <baseMaxStacks>256</baseMaxStacks>
+        <unpoweredMaxStacks>3</unpoweredMaxStacks>
+        <maxBufferUnits>120</maxBufferUnits>
+        <baseDrainPerSecond>0.14</baseDrainPerSecond>
+        <standbyDrainFraction>0.18</standbyDrainFraction>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ==================== Tier 5: 512 Stacks ==================== -->
+
+  <ThingDef ParentName="TM_AS_VaultBase">
+    <defName>TM_AS_Vault_512</defName>
+    <label>aether vault V (512)</label>
+    <description>An apex archmage tesseract vault suspending a massive pocket dimension capable of holding up to 512 item stacks on a single tile. Solar-flare and EMP immune. Existing items remain safely inside if pressure drops.</description>
+    <graphicData>
+      <texPath>Buildings/AetherStorage/AetherVault_512</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.32,1.32)</drawSize>
+      <drawRotated>false</drawRotated>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <costList>
+      <Steel>260</Steel>
+      <Plasteel>80</Plasteel>
+      <RawMagicyte>160</RawMagicyte>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <statBases>
+      <WorkToBuild>7500</WorkToBuild>
+      <MaxHitPoints>600</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>5</Beauty>
+      <Mass>46</Mass>
+    </statBases>
+    <building>
+      <maxItemsInCell>512</maxItemsInCell>
+    </building>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>4.5</glowRadius>
+        <glowColor>(106,214,255,0)</glowColor>
+      </li>
+      <li Class="TorannMagic.AetherStorage.CompProperties_AetherStorage">
+        <baseMaxStacks>512</baseMaxStacks>
+        <unpoweredMaxStacks>3</unpoweredMaxStacks>
+        <maxBufferUnits>200</maxBufferUnits>
+        <baseDrainPerSecond>0.22</baseDrainPerSecond>
+        <standbyDrainFraction>0.15</standbyDrainFraction>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

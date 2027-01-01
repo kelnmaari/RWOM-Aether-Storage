@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AS_Inspect_Stacks>Pilhas: {0} / {1} ({2} itens)</TM_AS_Inspect_Stacks>
+  <TM_AS_Inspect_Aether>Éter: {0} | {1} ({2}/{3})&#10;{4}</TM_AS_Inspect_Aether>
+  <TM_AS_Stasis_Active>Estase ativa: protegido como sob teto; comida e cadáveres não apodrecem; ovos fertilizados não chocam.</TM_AS_Stasis_Active>
+  <TM_AS_Depressurized_Holding>Despressurizado: itens existentes mantidos em segurança; novos depósitos limitados a {0} pilhas.</TM_AS_Depressurized_Holding>
+  <TM_AS_Status_Active>Pressurizado (imune a erupções solares)</TM_AS_Status_Active>
+  <TM_AS_Status_Unpressurized>Sem pressão de Éter</TM_AS_Status_Unpressurized>
+  <TM_AS_Status_Off>Desligado</TM_AS_Status_Off>
+  <TM_AS_Status_Disabled>Fluxo de Éter desativado</TM_AS_Status_Disabled>
+  <TM_AS_ToggleHideItems>Ocultar conteúdo</TM_AS_ToggleHideItems>
+  <TM_AS_ToggleHideItemsDesc>Oculta o desenho das pilhas dentro deste Cofre de Éter para visual mais limpo e mais FPS.</TM_AS_ToggleHideItemsDesc>
+  <TM_AS_Imp_Pure>Mana Pura: 100% capacidade, consumo normal, estase total.</TM_AS_Imp_Pure>
+  <TM_AS_Imp_Anima>Graça Anima: -20% consumo, estase total.</TM_AS_Imp_Anima>
+  <TM_AS_Imp_Wild>Surto Selvagem: +25% consumo, risco de faíscas inofensivas, estase total.</TM_AS_Imp_Wild>
+  <TM_AS_Imp_Necrotic>Miasma Necrótico: +10% consumo, vaza miasma, estase total.</TM_AS_Imp_Necrotic>
+  <TM_AS_Imp_Void>Névoa do Vazio: +15% capacidade extra, +25% consumo, vaza névoa, estase total.</TM_AS_Imp_Void>
+  <TM_AS_Imp_Fire>Éter de Fogo: +5% consumo, brilho quente, estase total.</TM_AS_Imp_Fire>
+  <TM_AS_Imp_Frost>Éter de Gelo: -15% consumo, brilho gélido, estase total.</TM_AS_Imp_Frost>
+  <TM_AS_Imp_Lightning>Éter de Raio: +5% capacidade extra, +15% consumo, leve risco de faíscas, estase total.</TM_AS_Imp_Lightning>
+  <TM_AS_Imp_Gale>Éter de Vento: -25% consumo, estase total.</TM_AS_Imp_Gale>
+  <TM_AS_Tab_Network>Rede de Éter</TM_AS_Tab_Network>
+  <TM_AS_Net_Header>Cofres ligados: {0}</TM_AS_Net_Header>
+  <TM_AS_Net_Summary>Pilhas locais: {0}/{1} | Éter p/ transf.: {2} u</TM_AS_Net_Summary>
+  <TM_AS_Net_Depressurized>Pressurize este cofre para transferir itens pela rede.</TM_AS_Net_Depressurized>
+  <TM_AS_Net_NoLinks>Nenhum outro Cofre de Éter pressurizado ligado a esta rede de tubos.</TM_AS_Net_NoLinks>
+  <TM_AS_Net_Empty>Sem itens correspondentes nos outros cofres ligados.</TM_AS_Net_Empty>
+  <TM_AS_Net_VaultCount>Em {0} cofre(s)</TM_AS_Net_VaultCount>
+  <TM_AS_Net_PullOne>1 ({0})</TM_AS_Net_PullOne>
+  <TM_AS_Net_PullStack>{0} ({1})</TM_AS_Net_PullStack>
+  <TM_AS_Net_PullTip>Trazer {0} item(ns) para este cofre por {1} u de Éter.</TM_AS_Net_PullTip>
+  <TM_AS_Net_PulledMsg>Transferido {0}x {1} por {2} u de Éter.</TM_AS_Net_PulledMsg>
+  <TM_AS_Net_Err_Aether>Éter excedente insuficiente (a estase é preservada).</TM_AS_Net_Err_Aether>
+  <TM_AS_Net_Err_Full>Este Cofre de Éter está cheio.</TM_AS_Net_Err_Full>
+  <TM_AS_Net_Err_Generic>Falha na transferência: item indisponível.</TM_AS_Net_Err_Generic>
+</LanguageData>

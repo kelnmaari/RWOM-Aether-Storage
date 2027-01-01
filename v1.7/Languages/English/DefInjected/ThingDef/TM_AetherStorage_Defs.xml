@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AS_Vault_32.label>aether vault I (32)</TM_AS_Vault_32.label>
+  <TM_AS_Vault_32.description>A compact pressurized Aether storage vault that folds space to hold up to 32 item stacks on a single tile. Powered by RWoM Aether pipes and immune to solar flares and EMP. Existing items remain safely inside if pressure drops.</TM_AS_Vault_32.description>
+  <TM_AS_Vault_64.label>aether vault II (64)</TM_AS_Vault_64.label>
+  <TM_AS_Vault_64.description>A reinforced pressurized Aether vault with dual containment manifolds holding up to 64 item stacks on a single tile. Solar-flare and EMP immune. Existing items remain safely inside if pressure drops.</TM_AS_Vault_64.description>
+  <TM_AS_Vault_128.label>aether vault III (128)</TM_AS_Vault_128.label>
+  <TM_AS_Vault_128.description>A heavy spatial-compression Aether vault storing up to 128 item stacks on a single tile. Solar-flare and EMP immune. Existing items remain safely inside if pressure drops.</TM_AS_Vault_128.description>
+  <TM_AS_Vault_256.label>aether vault IV (256)</TM_AS_Vault_256.label>
+  <TM_AS_Vault_256.description>A high-capacity master stasis Aether vault holding up to 256 item stacks on a single tile. Solar-flare and EMP immune. Existing items remain safely inside if pressure drops.</TM_AS_Vault_256.description>
+  <TM_AS_Vault_512.label>aether vault V (512)</TM_AS_Vault_512.label>
+  <TM_AS_Vault_512.description>An apex archmage tesseract vault suspending a massive pocket dimension capable of holding up to 512 item stacks on a single tile. Solar-flare and EMP immune. Existing items remain safely inside if pressure drops.</TM_AS_Vault_512.description>
+</LanguageData>

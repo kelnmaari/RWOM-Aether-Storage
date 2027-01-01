@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AS_Vault_32.label>cofre de éter I (32)</TM_AS_Vault_32.label>
+  <TM_AS_Vault_32.description>Um cofre de Éter pressurizado compacto que dobra o espaço para guardar até 32 pilhas em uma única célula. Alimentado por tubos de Éter do RWoM e imune a erupções solares e PEM. Os itens permanecem seguros se a pressão cair.</TM_AS_Vault_32.description>
+  <TM_AS_Vault_64.label>cofre de éter II (64)</TM_AS_Vault_64.label>
+  <TM_AS_Vault_64.description>Um cofre de Éter reforçado com coletores duplos capaz de guardar até 64 pilhas em uma única célula. Imune a erupções solares e PEM. Os itens permanecem seguros se a pressão cair.</TM_AS_Vault_64.description>
+  <TM_AS_Vault_128.label>cofre de éter III (128)</TM_AS_Vault_128.label>
+  <TM_AS_Vault_128.description>Um cofre pesado de compressão espacial a Éter que guarda até 128 pilhas em uma única célula. Imune a erupções solares e PEM. Os itens permanecem seguros se a pressão cair.</TM_AS_Vault_128.description>
+  <TM_AS_Vault_256.label>cofre de éter IV (256)</TM_AS_Vault_256.label>
+  <TM_AS_Vault_256.description>Um cofre de estase mestre de alta capacidade que guarda até 256 pilhas em uma única célula. Imune a erupções solares e PEM. Os itens permanecem seguros se a pressão cair.</TM_AS_Vault_256.description>
+  <TM_AS_Vault_512.label>cofre de éter V (512)</TM_AS_Vault_512.label>
+  <TM_AS_Vault_512.description>Um cofre tesseract de arquimago que mantém uma dimensão de bolso capaz de guardar até 512 pilhas em uma única célula. Imune a erupções solares e PEM. Os itens permanecem seguros se a pressão cair.</TM_AS_Vault_512.description>
+</LanguageData>
