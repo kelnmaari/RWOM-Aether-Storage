@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using HarmonyLib;
 using RimWorld;
 using TorannMagic.AetherFlow;
@@ -43,6 +45,74 @@ namespace TorannMagic.AetherStorage
 
             var harmony = new Harmony("huginn.rwom.aetherstorage");
             harmony.PatchAll(typeof(AetherStorageStartup).Assembly);
+
+            try
+            {
+                AetherStorageCompat_HaulersDream.TryPatch(harmony);
+            }
+            catch (Exception ex)
+            {
+                Log.Warning($"[RWoM Aether Storage] Optional Hauler's Dream compatibility patch failed: {ex.Message}");
+            }
+        }
+
+        // Tracks which pressurized Aether Vault an unspawned (carried / inventory / split) item came from
+        // so terminal anti-loop checks remain effective during CarryHauledThingToCell re-routing,
+        // Hauler's Dream BulkHaul/UnloadInventory, and PlaceHauledThingInCell fallbacks.
+        private static readonly ConditionalWeakTable<Thing, Building_AetherStorage> VaultOrigins =
+            new ConditionalWeakTable<Thing, Building_AetherStorage>();
+
+        public static void RecordVaultOrigin(Thing t, Building_AetherStorage vault)
+        {
+            if (t == null || vault == null) return;
+            VaultOrigins.Remove(t);
+            VaultOrigins.Add(t, vault);
+        }
+
+        public static void ClearVaultOrigin(Thing t)
+        {
+            if (t == null) return;
+            VaultOrigins.Remove(t);
+        }
+
+        public static Building_AetherStorage GetSourcePressurizedVault(Thing t)
+        {
+            if (t == null) return null;
+            if (t.Spawned && t.Map != null)
+            {
+                if (t.Position.GetEdifice(t.Map) is Building_AetherStorage v && v.AetherComp?.IsOperatingNow == true)
+                    return v;
+                return null;
+            }
+            if (VaultOrigins.TryGetValue(t, out Building_AetherStorage origin)
+                && origin != null
+                && !origin.Destroyed
+                && origin.Spawned
+                && origin.AetherComp?.IsOperatingNow == true)
+            {
+                return origin;
+            }
+            return null;
+        }
+
+        public static bool ShouldRejectTerminalDeposit(Building_AetherStorageTerminal term, Thing t)
+        {
+            if (term == null || !term.AutoDeposit || t == null) return false;
+            Building_AetherStorage srcVault = GetSourcePressurizedVault(t);
+            if (srcVault == null || srcVault.Map != term.Map) return false;
+            return AetherVaultNetwork.GetLinkedPressurizedVaults(term).Contains(srcVault);
+        }
+
+        public static bool HasWallTerminalAt(IntVec3 cell, Map map)
+        {
+            if (map == null || !cell.InBounds(map)) return false;
+            List<Thing> things = map.thingGrid.ThingsListAtFast(cell);
+            for (int i = 0; i < things.Count; i++)
+            {
+                if (things[i] is Building_AetherStorageTerminal)
+                    return true;
+            }
+            return false;
         }
 
         public static bool IsPressurizedAetherVaultAt(IntVec3 cell, Map map)
@@ -156,8 +226,49 @@ namespace TorannMagic.AetherStorage
     }
 
     /// <summary>
-    /// Enforces safe depressurization deposit rules on Aether Vaults:
-    /// existing items stay safely inside, but new stacks beyond unpoweredMaxStacks wait until pressurized.
+    /// Tracks pressurized Aether Vault origins across DeSpawn, SplitOff, and SpawnSetup
+    /// so carried/inventory items retain anti-loop metadata until placed on a non-vault tile.
+    /// </summary>
+    [HarmonyPatch(typeof(Thing), nameof(Thing.DeSpawn))]
+    public static class Patch_Thing_DeSpawn_RecordVaultOrigin
+    {
+        public static void Prefix(Thing __instance)
+        {
+            if (__instance == null || __instance.def.category != ThingCategory.Item || !__instance.Spawned || __instance.Map == null)
+                return;
+            if (__instance.Position.GetEdifice(__instance.Map) is Building_AetherStorage vault && vault.AetherComp?.IsOperatingNow == true)
+                AetherStorageStartup.RecordVaultOrigin(__instance, vault);
+        }
+    }
+
+    [HarmonyPatch(typeof(Thing), nameof(Thing.SplitOff))]
+    public static class Patch_Thing_SplitOff_PropagateVaultOrigin
+    {
+        public static void Postfix(Thing __instance, Thing __result)
+        {
+            if (__instance == null || __result == null || __result == __instance || __instance.def.category != ThingCategory.Item)
+                return;
+            Building_AetherStorage srcVault = AetherStorageStartup.GetSourcePressurizedVault(__instance);
+            if (srcVault != null)
+                AetherStorageStartup.RecordVaultOrigin(__result, srcVault);
+        }
+    }
+
+    [HarmonyPatch(typeof(Thing), nameof(Thing.SpawnSetup))]
+    public static class Patch_Thing_SpawnSetup_ClearVaultOrigin
+    {
+        public static void Postfix(Thing __instance, Map map)
+        {
+            if (__instance == null || __instance.def.category != ThingCategory.Item || map == null || !__instance.Spawned)
+                return;
+            if (!(__instance.Position.GetEdifice(map) is Building_AetherStorage))
+                AetherStorageStartup.ClearVaultOrigin(__instance);
+        }
+    }
+
+    /// <summary>
+    /// Enforces safe depressurization deposit rules on Aether Vaults and anti-loop rules on Wall Terminals
+    /// in Building_Storage.Accepts.
     /// </summary>
     [HarmonyPatch(typeof(Building_Storage), nameof(Building_Storage.Accepts))]
     public static class Patch_BuildingStorage_AetherVaultAccepts
@@ -177,13 +288,38 @@ namespace TorannMagic.AetherStorage
 
             // Prevent infinite hauling/Aether-fee loops: never haul an item FROM a pressurized vault
             // straight into an auto-depositing Wall Access Terminal on the same Aether pipe network.
-            if (__instance is Building_AetherStorageTerminal term && term.AutoDeposit
-                && t != null && t.Spawned && t.Map != null
-                && t.Position.GetEdifice(t.Map) is Building_AetherStorage srcVault
-                && srcVault.AetherComp?.IsOperatingNow == true
-                && AetherVaultNetwork.GetLinkedPressurizedVaults(term).Contains(srcVault))
+            if (__instance is Building_AetherStorageTerminal term
+                && AetherStorageStartup.ShouldRejectTerminalDeposit(term, t))
             {
                 __result = false;
+            }
+        }
+    }
+
+    /// <summary>
+    /// RimWorld's StoreUtility.TryFindBestBetterStoreCellForWorker only checks SlotGroup.Settings.AllowedToAccept(t)
+    /// and IsGoodStoreCell(...), never Building_Storage.Accepts(t). Without this check, pawns repeatedly start
+    /// HaulToCell jobs into a terminal (or depressurized vault), immediately fail IsValidStorageFor on pickup,
+    /// and retry in an infinite 10-jobs-per-tick loop.
+    /// </summary>
+    [HarmonyPatch(typeof(StoreUtility), nameof(StoreUtility.IsGoodStoreCell))]
+    public static class Patch_StoreUtility_IsGoodStoreCell_AetherStorage
+    {
+        public static void Postfix(IntVec3 c, Map map, Thing t, ref bool __result)
+        {
+            if (!__result || map == null || t == null)
+                return;
+
+            SlotGroup sg = map.haulDestinationManager?.SlotGroupAt(c);
+            if (sg?.parent is Building_AetherStorage vault)
+            {
+                if (!vault.CanAcceptAdditionalDeposit(t))
+                    __result = false;
+            }
+            else if (sg?.parent is Building_AetherStorageTerminal term)
+            {
+                if (AetherStorageStartup.ShouldRejectTerminalDeposit(term, t))
+                    __result = false;
             }
         }
     }
