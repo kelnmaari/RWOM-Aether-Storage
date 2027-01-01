@@ -365,6 +365,9 @@
     <canOverlapZones>false</canOverlapZones>
     <drawGUIOverlay>false</drawGUIOverlay>
     <surfaceType>Item</surfaceType>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <constructEffect>ConstructMetal</constructEffect>
+    <repairEffect>Repair</repairEffect>
     <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
     <minifiedDef>MinifiedThing</minifiedDef>
     <overrideMinifiedRot>North</overrideMinifiedRot>
@@ -391,6 +394,8 @@
     <building>
       <isEdifice>false</isEdifice>
       <isAttachment>true</isAttachment>
+      <storageGroupTag>AetherWallTerminal</storageGroupTag>
+      <blueprintClass>Blueprint_Storage</blueprintClass>
       <maxItemsInCell>1</maxItemsInCell>
       <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
       <fixedStorageSettings>

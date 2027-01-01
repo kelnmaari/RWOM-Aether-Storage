@@ -57,6 +57,44 @@ namespace TorannMagic.AetherStorage
             if (t == null || !t.Spawned || t.Map == null) return false;
             return IsPressurizedAetherVaultAt(t.Position, t.Map);
         }
+
+        public static void EnsureFrameStorageSettings(Frame frame)
+        {
+            if (frame == null || frame.storageSettings != null) return;
+            if (frame.def?.entityDefToBuild is ThingDef buildDef
+                && buildDef.thingClass != null
+                && (typeof(Building_AetherStorage).IsAssignableFrom(buildDef.thingClass)
+                    || typeof(Building_AetherStorageTerminal).IsAssignableFrom(buildDef.thingClass)))
+            {
+                var settings = new StorageSettings();
+                if (buildDef.building?.defaultStorageSettings != null)
+                    settings.CopyFrom(buildDef.building.defaultStorageSettings);
+                frame.storageSettings = settings;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Legacy-save migration guard: frames created before TM_AS_WallTerminal had
+    /// blueprintClass=Blueprint_Storage have frame.storageSettings == null, which crashes
+    /// Frame.CompleteConstruction (CopyFrom(null)) and Frame.Destroy auto-rebuild with NRE.
+    /// </summary>
+    [HarmonyPatch(typeof(Frame), nameof(Frame.CompleteConstruction))]
+    public static class Patch_Frame_CompleteConstruction_EnsureStorageSettings
+    {
+        public static void Prefix(Frame __instance)
+        {
+            AetherStorageStartup.EnsureFrameStorageSettings(__instance);
+        }
+    }
+
+    [HarmonyPatch(typeof(Frame), nameof(Frame.Destroy))]
+    public static class Patch_Frame_Destroy_EnsureStorageSettings
+    {
+        public static void Prefix(Frame __instance)
+        {
+            AetherStorageStartup.EnsureFrameStorageSettings(__instance);
+        }
     }
 
     /// <summary>
