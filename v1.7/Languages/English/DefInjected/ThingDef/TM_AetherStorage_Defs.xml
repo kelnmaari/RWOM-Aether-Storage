@@ -10,4 +10,6 @@
   <TM_AS_Vault_256.description>A high-capacity master stasis Aether vault holding up to 256 item stacks on a single tile. Solar-flare and EMP immune. Existing items remain safely inside if pressure drops.</TM_AS_Vault_256.description>
   <TM_AS_Vault_512.label>aether vault V (512)</TM_AS_Vault_512.label>
   <TM_AS_Vault_512.description>An apex archmage tesseract vault suspending a massive pocket dimension capable of holding up to 512 item stacks on a single tile. Solar-flare and EMP immune. Existing items remain safely inside if pressure drops.</TM_AS_Vault_512.description>
+  <TM_AS_WallTerminal.label>aether access terminal</TM_AS_WallTerminal.label>
+  <TM_AS_WallTerminal.description>A compact wall-mounted rune interface linked to an Aether pipe network. Colonists can haul items into it to automatically route them to the closest pressurized vault that already holds matching goods with space (or the nearest free vault). Also provides an Aether Net tab to pull items straight out of storage and serves nearby workbenches within 8 tiles.</TM_AS_WallTerminal.description>
 </LanguageData>

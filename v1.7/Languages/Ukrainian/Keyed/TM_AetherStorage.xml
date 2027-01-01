@@ -33,4 +33,16 @@
   <TM_AS_Net_Err_Aether>Недостатньо вільного ефіру (перенесення не зриває стазис).</TM_AS_Net_Err_Aether>
   <TM_AS_Net_Err_Full>Це ефірне сховище заповнене.</TM_AS_Net_Err_Full>
   <TM_AS_Net_Err_Generic>Не вдалося перенести: предмет недоступний.</TM_AS_Net_Err_Generic>
+  <TM_AS_Term_AutoDeposit>Автоукладання</TM_AS_Term_AutoDeposit>
+  <TM_AS_Term_AutoDepositDesc>Автоматично спрямовує принесені до терміналу предмети у найближче сховище під тиском, де вже є схожий предмет із вільним місцем, або у найближче вільне (з оплатою ефіром). Викликані через мережу предмети залишаються тут.</TM_AS_Term_AutoDepositDesc>
+  <TM_AS_Term_InspectLinked>Ефірна мережа: підключено сховищ під тиском — {0}</TM_AS_Term_InspectLinked>
+  <TM_AS_Term_InspectNoLink>Ефірна мережа: немає підключених сховищ під тиском</TM_AS_Term_InspectNoLink>
+  <TM_AS_Term_InspectAutoOn>Автоукладання: активне</TM_AS_Term_InspectAutoOn>
+  <TM_AS_Term_InspectAutoOff>Автоукладання: пауза</TM_AS_Term_InspectAutoOff>
+  <TM_AS_Term_InspectHeld>Очікують забирання: {0} стек(ів)</TM_AS_Term_InspectHeld>
+  <TM_AS_Term_Routed>Останнє перенесення: {0}x {1} -&gt; {2} ({3} од.)</TM_AS_Term_Routed>
+  <TM_AS_ToggleFreeSlots>Вільні місця</TM_AS_ToggleFreeSlots>
+  <TM_AS_ToggleFreeSlotsDesc>Вмикає або приховує паруючу ефірну цифру вільних стеків над цим сховищем. Правий клік — показати або приховати на всіх сховищах карти.</TM_AS_ToggleFreeSlotsDesc>
+  <TM_AS_FreeSlots_ShowAll>Показати на всіх сховищах (карта)</TM_AS_FreeSlots_ShowAll>
+  <TM_AS_FreeSlots_HideAll>Приховати на всіх сховищах (карта)</TM_AS_FreeSlots_HideAll>
 </LanguageData>

@@ -33,4 +33,16 @@
   <TM_AS_Net_Err_Aether>Недостаточно свободного эфира (перенос не срывает стазис).</TM_AS_Net_Err_Aether>
   <TM_AS_Net_Err_Full>Это эфирное хранилище заполнено.</TM_AS_Net_Err_Full>
   <TM_AS_Net_Err_Generic>Не удалось перенести: предмет недоступен.</TM_AS_Net_Err_Generic>
+  <TM_AS_Term_AutoDeposit>Автоукладка</TM_AS_Term_AutoDeposit>
+  <TM_AS_Term_AutoDepositDesc>Автоматически отправляет принесённые в терминал предметы в ближайшее хранилище под давлением, где уже есть похожий предмет со свободным местом, либо в ближайшее свободное (с оплатой эфиром). Вызванные через сеть предметы остаются здесь.</TM_AS_Term_AutoDepositDesc>
+  <TM_AS_Term_InspectLinked>Эфирная сеть: связано хранилищ под давлением — {0}</TM_AS_Term_InspectLinked>
+  <TM_AS_Term_InspectNoLink>Эфирная сеть: нет связанных хранилищ под давлением</TM_AS_Term_InspectNoLink>
+  <TM_AS_Term_InspectAutoOn>Автоукладка: активна</TM_AS_Term_InspectAutoOn>
+  <TM_AS_Term_InspectAutoOff>Автоукладка: пауза</TM_AS_Term_InspectAutoOff>
+  <TM_AS_Term_InspectHeld>Ожидают забора: {0} стак(ов)</TM_AS_Term_InspectHeld>
+  <TM_AS_Term_Routed>Последний перенос: {0}x {1} -&gt; {2} ({3} ед.)</TM_AS_Term_Routed>
+  <TM_AS_ToggleFreeSlots>Свободные места</TM_AS_ToggleFreeSlots>
+  <TM_AS_ToggleFreeSlotsDesc>Включает или скрывает парящую эфирную цифру свободных стаков над этим хранилищем. Правый клик — показать или скрыть на всех хранилищах карты.</TM_AS_ToggleFreeSlotsDesc>
+  <TM_AS_FreeSlots_ShowAll>Показать на всех хранилищах (карта)</TM_AS_FreeSlots_ShowAll>
+  <TM_AS_FreeSlots_HideAll>Скрыть на всех хранилищах (карта)</TM_AS_FreeSlots_HideAll>
 </LanguageData>

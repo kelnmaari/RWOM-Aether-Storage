@@ -33,4 +33,16 @@
   <TM_AS_Net_Err_Aether>余剰エーテルが不足しています（ステイシスは維持されます）。</TM_AS_Net_Err_Aether>
   <TM_AS_Net_Err_Full>このエーテル保管庫は満杯です。</TM_AS_Net_Err_Full>
   <TM_AS_Net_Err_Generic>転送失敗: アイテムが見つかりません。</TM_AS_Net_Err_Generic>
+  <TM_AS_Term_AutoDeposit>自動格納</TM_AS_Term_AutoDeposit>
+  <TM_AS_Term_AutoDepositDesc>ターミナルに運ばれたアイテムを、同種アイテムがあり空きのある最寄りの加圧エーテル保管庫、または最寄りの空き保管庫へ自動転送します（エーテル手数料を消費）。ネットワーク経由で引き出したアイテムはここに留まります。</TM_AS_Term_AutoDepositDesc>
+  <TM_AS_Term_InspectLinked>エーテル網：接続中の加圧保管庫 {0}</TM_AS_Term_InspectLinked>
+  <TM_AS_Term_InspectNoLink>エーテル網：接続中の加圧保管庫なし</TM_AS_Term_InspectNoLink>
+  <TM_AS_Term_InspectAutoOn>自動格納：有効</TM_AS_Term_InspectAutoOn>
+  <TM_AS_Term_InspectAutoOff>自動格納：一時停止</TM_AS_Term_InspectAutoOff>
+  <TM_AS_Term_InspectHeld>受取待ち：{0} スタック</TM_AS_Term_InspectHeld>
+  <TM_AS_Term_Routed>直前の転送：{0}x {1} -&gt; {2} ({3} u)</TM_AS_Term_Routed>
+  <TM_AS_ToggleFreeSlots>空き枠を表示</TM_AS_ToggleFreeSlots>
+  <TM_AS_ToggleFreeSlotsDesc>保管庫の上に浮かぶ空きスタック数のエーテル表示を切り替えます。右クリックでマップ上の全保管庫を一括表示・非表示にできます。</TM_AS_ToggleFreeSlotsDesc>
+  <TM_AS_FreeSlots_ShowAll>全保管庫で表示（マップ）</TM_AS_FreeSlots_ShowAll>
+  <TM_AS_FreeSlots_HideAll>全保管庫で非表示（マップ）</TM_AS_FreeSlots_HideAll>
 </LanguageData>

@@ -45,11 +45,17 @@ namespace TorannMagic.AetherStorage
         private CompGlower cachedGlower;
         private bool hideStoredItemsRuntime;
         private bool hidePreferenceInitialized;
+        private bool showFreeSlotsOverlay = true;
 
         public CompProperties_AetherStorage Props => (CompProperties_AetherStorage)props;
         public float BufferedUnits => bufferedUnits;
         public int ActiveImpuritySlot => activeImpuritySlot;
         public bool HideStoredItems => hidePreferenceInitialized ? hideStoredItemsRuntime : Props.hideStoredItems;
+        public bool ShowFreeSlotsOverlay
+        {
+            get => showFreeSlotsOverlay;
+            set => showFreeSlotsOverlay = value;
+        }
         public AetherStorageImpurityEffect CurrentEffect => AetherStorageImpurityProfile.Get(activeImpuritySlot);
 
         public bool IsSwitchedOn =>
@@ -322,6 +328,7 @@ namespace TorannMagic.AetherStorage
             Scribe_Values.Look(ref pulseAccumTicks, "TM_as_pulseAccum", 0);
             Scribe_Values.Look(ref hideStoredItemsRuntime, "TM_as_hideItems", Props.hideStoredItems);
             Scribe_Values.Look(ref hidePreferenceInitialized, "TM_as_hideInit", false);
+            Scribe_Values.Look(ref showFreeSlotsOverlay, "TM_as_showFreeSlots", true);
         }
     }
 }

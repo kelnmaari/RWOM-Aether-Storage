@@ -25,7 +25,7 @@
     <staticSunShadowHeight>0.35</staticSunShadowHeight>
     <surfaceType>Item</surfaceType>
     <canOverlapZones>false</canOverlapZones>
-    <drawGUIOverlay>false</drawGUIOverlay>
+    <drawGUIOverlay>true</drawGUIOverlay>
     <rotatable>true</rotatable>
     <defaultPlacingRot>South</defaultPlacingRot>
     <drawerType>MapMeshAndRealTime</drawerType>
@@ -329,6 +329,104 @@
         <standbyDrainFraction>0.15</standbyDrainFraction>
       </li>
     </comps>
+  </ThingDef>
+
+  <!-- ==================== Wall-Mounted Aether Access Terminal ==================== -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AS_WallTerminal</defName>
+    <label>aether access terminal</label>
+    <description>A compact wall-mounted rune interface linked to an Aether pipe network. Colonists can haul items into it to automatically route them to the closest pressurized vault that already holds matching goods with space (or the nearest free vault). Also provides an Aether Net tab to pull items straight out of storage and serves nearby workbenches within 8 tiles.</description>
+    <thingClass>TorannMagic.AetherStorage.Building_AetherStorageTerminal</thingClass>
+    <designatorDropdown>TM_AS_DD_Vaults</designatorDropdown>
+    <designationCategory>TM_RWoM</designationCategory>
+    <category>Building</category>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <graphicData>
+      <texPath>Buildings/AetherStorage/AetherWallTerminal</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(0.92,0.92)</drawSize>
+      <drawOffsetNorth>(0,0,0.85)</drawOffsetNorth>
+      <drawOffsetSouth>(0,0,-0.85)</drawOffsetSouth>
+      <drawOffsetWest>(-0.85,0,0)</drawOffsetWest>
+      <drawOffsetEast>(0.85,0,0)</drawOffsetEast>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherStorage/AetherWallTerminal_MenuIcon</uiIconPath>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <tickerType>Normal</tickerType>
+    <passability>Standable</passability>
+    <terrainAffordanceNeeded IsNull="True" />
+    <pathCost>0</pathCost>
+    <canOverlapZones>false</canOverlapZones>
+    <drawGUIOverlay>false</drawGUIOverlay>
+    <surfaceType>Item</surfaceType>
+    <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <overrideMinifiedRot>North</overrideMinifiedRot>
+    <minifiedDrawOffset>(0, 0, 0.2)</minifiedDrawOffset>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <costList>
+      <Steel>25</Steel>
+      <RawMagicyte>10</RawMagicyte>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <WorkToBuild>600</WorkToBuild>
+      <MaxHitPoints>90</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>2</Beauty>
+      <Mass>6</Mass>
+    </statBases>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+      <li>TorannMagic.AetherStorage.ITab_AetherNetwork</li>
+    </inspectorTabs>
+    <building>
+      <isEdifice>false</isEdifice>
+      <isAttachment>true</isAttachment>
+      <maxItemsInCell>1</maxItemsInCell>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <fixedStorageSettings>
+        <filter>
+          <disallowNotEverStorable>true</disallowNotEverStorable>
+          <categories>
+            <li>Root</li>
+          </categories>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Preferred</priority>
+        <filter>
+          <disallowNotEverStorable>true</disallowNotEverStorable>
+          <categories>
+            <li>Root</li>
+          </categories>
+          <disallowedCategories>
+            <li>Corpses</li>
+            <li>Chunks</li>
+          </disallowedCategories>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <placeWorkers>
+      <li>Placeworker_AttachedToWall</li>
+    </placeWorkers>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(80,225,245,0)</glowColor>
+      </li>
+    </comps>
+    <researchPrerequisites>
+      <li>TM_AetherEngineering</li>
+    </researchPrerequisites>
   </ThingDef>
 
 </Defs>

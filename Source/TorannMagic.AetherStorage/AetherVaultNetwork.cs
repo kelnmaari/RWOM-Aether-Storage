@@ -89,7 +89,27 @@ namespace TorannMagic.AetherStorage
         public static AetherPipeNetwork GetPipeNetwork(Building b)
         {
             if (b?.Map == null || !b.Spawned) return null;
-            return MapComponent_AetherFlow.For(b.Map)?.GetPipeNetworkFor(b);
+            var flow = MapComponent_AetherFlow.For(b.Map);
+            if (flow == null) return null;
+
+            AetherPipeNetwork net = flow.GetPipeNetworkFor(b);
+            if (net != null) return net;
+
+            // Wall-mounted terminals can connect to conduits on their own floor tile
+            // or inside the wall / any cardinally adjacent tile.
+            if (b is Building_AetherStorageTerminal)
+            {
+                net = flow.GetPipeNetworkAt(b.Position);
+                if (net != null) return net;
+                for (int i = 0; i < 4; i++)
+                {
+                    IntVec3 adj = b.Position + GenAdj.CardinalDirections[i];
+                    if (!adj.InBounds(b.Map)) continue;
+                    net = flow.GetPipeNetworkAt(adj);
+                    if (net != null) return net;
+                }
+            }
+            return null;
         }
 
         /// <summary>
@@ -100,7 +120,9 @@ namespace TorannMagic.AetherStorage
         {
             var result = new List<Building_AetherStorage>();
             AetherPipeNetwork net = GetPipeNetwork(origin);
-            if (net == null || !net.HasAnyConnection(origin))
+            if (net == null)
+                return result;
+            if (!(origin is Building_AetherStorageTerminal) && !net.HasAnyConnection(origin))
                 return result;
 
             var consumers = net.ExternalConsumers;
@@ -118,16 +140,19 @@ namespace TorannMagic.AetherStorage
         }
 
         /// <summary>
-        /// Aggregates all items stored in OTHER pressurized vaults on the same Aether pipe network.
+        /// Aggregates all items stored in linked pressurized vaults on the same Aether pipe network.
+        /// When called with a Building_AetherStorage, excludes that vault itself; when called with
+        /// a Building_AetherStorageTerminal, includes ALL linked pressurized vaults.
         /// </summary>
-        public static List<AetherNetworkItemEntry> GetRemoteItemSummary(Building_AetherStorage localVault, out int linkedVaultCount)
+        public static List<AetherNetworkItemEntry> GetRemoteItemSummary(Building origin, out int linkedVaultCount)
         {
             linkedVaultCount = 0;
             var entries = new List<AetherNetworkItemEntry>();
-            if (localVault == null || !localVault.Spawned || localVault.Map == null)
+            if (origin == null || !origin.Spawned || origin.Map == null)
                 return entries;
 
-            List<Building_AetherStorage> remotes = GetLinkedPressurizedVaults(localVault, excludeVault: localVault);
+            Building_AetherStorage exclude = origin as Building_AetherStorage;
+            List<Building_AetherStorage> remotes = GetLinkedPressurizedVaults(origin, excludeVault: exclude);
             linkedVaultCount = remotes.Count;
             if (remotes.Count == 0)
                 return entries;
@@ -136,7 +161,7 @@ namespace TorannMagic.AetherStorage
             for (int v = 0; v < remotes.Count; v++)
             {
                 Building_AetherStorage rv = remotes[v];
-                float dist = localVault.Position.DistanceTo(rv.Position);
+                float dist = origin.Position.DistanceTo(rv.Position);
                 List<Thing> things = rv.Map.thingGrid.ThingsListAtFast(rv.Position);
                 for (int i = 0; i < things.Count; i++)
                 {
@@ -334,6 +359,7 @@ namespace TorannMagic.AetherStorage
             // 2. Place remaining count as a new stack inside the destination vault cell
             if (left > 0 && !source.Destroyed && destVault.GetStoredStackCount() < (destVault.AetherComp?.EffectiveMaxStacks ?? 3))
             {
+                IntVec3 origPos = source.Position;
                 bool whole = left >= source.stackCount;
                 Thing toMove = whole ? source : source.SplitOff(left);
                 if (toMove.Spawned)
@@ -343,10 +369,10 @@ namespace TorannMagic.AetherStorage
                 {
                     moved += left;
                 }
-                else if (!toMove.Destroyed)
+                else if (!toMove.Destroyed && origPos.InBounds(destVault.Map))
                 {
                     // Return to original spot safely
-                    GenPlace.TryPlaceThing(toMove, source.Position, destVault.Map, ThingPlaceMode.Direct);
+                    GenPlace.TryPlaceThing(toMove, origPos, destVault.Map, ThingPlaceMode.Direct);
                 }
             }
             return moved;
@@ -382,23 +408,333 @@ namespace TorannMagic.AetherStorage
                 }
             }
 
-            // Fallback: vanilla/unpiped workbench standing near a pressurized Aether Vault
+            // Fallback: vanilla/unpiped workbench standing near a pressurized Aether Vault OR Wall Access Terminal
             List<Building> buildings = billGiver.Map.listerBuildings.allBuildingsColonist;
             Building_AetherStorage nearest = null;
             int maxDistSq = VanillaBenchLinkRadius * VanillaBenchLinkRadius;
             int nearestDistSq = int.MaxValue;
             for (int i = 0; i < buildings.Count; i++)
             {
-                if (buildings[i] is not Building_AetherStorage vault) continue;
-                if (vault.AetherComp?.IsOperatingNow != true) continue;
-                int d = billGiver.Position.DistanceToSquared(vault.Position);
-                if (d <= maxDistSq && d < nearestDistSq)
+                int d = billGiver.Position.DistanceToSquared(buildings[i].Position);
+                if (d > maxDistSq || d >= nearestDistSq) continue;
+
+                if (buildings[i] is Building_AetherStorage vault && vault.AetherComp?.IsOperatingNow == true)
                 {
                     nearestDistSq = d;
                     nearest = vault;
                 }
+                else if (buildings[i] is Building_AetherStorageTerminal term)
+                {
+                    List<Building_AetherStorage> termVaults = GetLinkedPressurizedVaults(term);
+                    if (termVaults.Count > 0)
+                    {
+                        // Pick the closest linked vault served through this terminal
+                        Building_AetherStorage bestForTerm = termVaults[0];
+                        int bestVDist = term.Position.DistanceToSquared(bestForTerm.Position);
+                        for (int v = 1; v < termVaults.Count; v++)
+                        {
+                            int vd = term.Position.DistanceToSquared(termVaults[v].Position);
+                            if (vd < bestVDist) { bestVDist = vd; bestForTerm = termVaults[v]; }
+                        }
+                        nearestDistSq = d;
+                        nearest = bestForTerm;
+                    }
+                }
             }
             return nearest;
+        }
+
+        /// <summary>
+        /// Selects the best destination vault for depositing <paramref name="item"/> through a wall terminal:
+        /// 1a. Closest linked pressurized vault that already holds a mergeable stack of this item with space.
+        /// 1b. Closest linked pressurized vault that already holds the same ThingDef and has a free stack slot.
+        /// 2.  Closest linked pressurized vault that allows the item and has a free stack slot.
+        /// </summary>
+        public static Building_AetherStorage FindBestVaultForDeposit(Building origin, Thing item)
+        {
+            if (origin == null || !origin.Spawned || origin.Map == null || item == null || item.Destroyed)
+                return null;
+
+            List<Building_AetherStorage> vaults = GetLinkedPressurizedVaults(origin);
+            if (vaults.Count == 0) return null;
+
+            Building_AetherStorage bestMerge = null;
+            int bestMergeDist = int.MaxValue;
+            Building_AetherStorage bestSameDef = null;
+            int bestSameDefDist = int.MaxValue;
+            Building_AetherStorage bestFree = null;
+            int bestFreeDist = int.MaxValue;
+
+            for (int i = 0; i < vaults.Count; i++)
+            {
+                Building_AetherStorage v = vaults[i];
+                CompAetherStorage comp = v.AetherComp;
+                if (comp == null || !comp.IsOperatingNow) continue;
+                if (v.settings == null || !v.settings.AllowedToAccept(item)) continue;
+
+                int distSq = origin.Position.DistanceToSquared(v.Position);
+                bool hasFreeSlot = v.GetStoredStackCount() < comp.EffectiveMaxStacks;
+                bool hasMergeSpace = false;
+                bool hasSameDef = false;
+
+                List<Thing> things = v.Map.thingGrid.ThingsListAtFast(v.Position);
+                for (int t = 0; t < things.Count; t++)
+                {
+                    Thing existing = things[t];
+                    if (existing == null || existing.Destroyed || existing.def != item.def) continue;
+                    hasSameDef = true;
+                    if (existing.CanStackWith(item) && existing.stackCount < existing.def.stackLimit)
+                    {
+                        hasMergeSpace = true;
+                        break;
+                    }
+                }
+
+                if (hasMergeSpace && distSq < bestMergeDist)
+                {
+                    bestMergeDist = distSq;
+                    bestMerge = v;
+                }
+                else if (hasSameDef && hasFreeSlot && distSq < bestSameDefDist)
+                {
+                    bestSameDefDist = distSq;
+                    bestSameDef = v;
+                }
+                else if (hasFreeSlot && distSq < bestFreeDist)
+                {
+                    bestFreeDist = distSq;
+                    bestFree = v;
+                }
+            }
+
+            return bestMerge ?? bestSameDef ?? bestFree;
+        }
+
+        /// <summary>
+        /// Deposits an item from a terminal (or other network node) into the best linked pressurized vault,
+        /// charging the standard Aether transfer fee from the destination vault or network surplus.
+        /// </summary>
+        public static AetherTransferResult TryDepositToNetwork(
+            Building origin,
+            Thing item,
+            out Building_AetherStorage destVault,
+            out int movedCount,
+            out float paidFee)
+        {
+            destVault = null;
+            movedCount = 0;
+            paidFee = 0f;
+            if (origin == null || !origin.Spawned || origin.Map == null || item == null || item.Destroyed || !item.Spawned)
+                return AetherTransferResult.InvalidRequest;
+
+            List<Building_AetherStorage> linked = GetLinkedPressurizedVaults(origin);
+            if (linked.Count == 0)
+                return AetherTransferResult.NoNetwork;
+
+            destVault = FindBestVaultForDeposit(origin, item);
+            if (destVault == null)
+                return AetherTransferResult.DestinationFull;
+
+            CompAetherStorage destComp = destVault.AetherComp;
+            if (destComp == null || !destComp.IsOperatingNow)
+                return AetherTransferResult.Depressurized;
+
+            float dist = origin.Position.DistanceTo(destVault.Position);
+            float fee = ComputeTransferFee(item.stackCount, dist);
+
+            if (!TryPayFromNetwork(destComp, linked, fee))
+                return AetherTransferResult.InsufficientAether;
+
+            int actualMoved = MoveItemIntoVault(item, item.stackCount, destVault);
+            if (actualMoved <= 0)
+            {
+                destComp.AcceptFluidFromPipe(destComp.ActiveImpuritySlot, fee);
+                return AetherTransferResult.DestinationFull;
+            }
+
+            movedCount = actualMoved;
+            paidFee = fee;
+            FleckMaker.ThrowMicroSparks(origin.DrawPos, origin.Map);
+            FleckMaker.ThrowMicroSparks(destVault.DrawPos, destVault.Map);
+            return AetherTransferResult.Success;
+        }
+
+        /// <summary>
+        /// Pulls items from linked pressurized vaults into a Wall Access Terminal's staging cell,
+        /// marking the placed/merged stacks as pulled so auto-deposit does not route them right back.
+        /// </summary>
+        public static AetherTransferResult TryPullItemsToTerminal(
+            Building_AetherStorageTerminal terminal,
+            ThingDef def,
+            ThingDef stuff,
+            int desiredCount,
+            out int movedCount,
+            out float paidFee)
+        {
+            movedCount = 0;
+            paidFee = 0f;
+            if (terminal == null || !terminal.Spawned || terminal.Map == null || def == null || desiredCount <= 0)
+                return AetherTransferResult.InvalidRequest;
+
+            List<Building_AetherStorage> remotes = GetLinkedPressurizedVaults(terminal);
+            if (remotes.Count == 0)
+                return AetherTransferResult.NoNetwork;
+
+            remotes.Sort((a, b) => terminal.Position.DistanceToSquared(a.Position).CompareTo(terminal.Position.DistanceToSquared(b.Position)));
+
+            int remaining = desiredCount;
+            bool sawMatchingItem = false;
+            bool sawRoomIssue = false;
+            bool sawFeeIssue = false;
+
+            for (int r = 0; r < remotes.Count && remaining > 0; r++)
+            {
+                Building_AetherStorage srcVault = remotes[r];
+                CompAetherStorage srcComp = srcVault.AetherComp;
+                if (srcComp == null || !srcComp.IsOperatingNow) continue;
+
+                var candidates = new List<Thing>(srcVault.Map.thingGrid.ThingsListAtFast(srcVault.Position));
+                float dist = terminal.Position.DistanceTo(srcVault.Position);
+
+                for (int i = 0; i < candidates.Count && remaining > 0; i++)
+                {
+                    Thing t = candidates[i];
+                    if (t == null || t.Destroyed || !t.Spawned || t.def != def || t.Stuff != stuff)
+                        continue;
+
+                    sawMatchingItem = true;
+                    if (!HasRoomInCell(terminal.Map, terminal.Position, terminal.MaxItemsInCell, t))
+                    {
+                        sawRoomIssue = true;
+                        continue;
+                    }
+
+                    int takeCount = Mathf.Min(remaining, t.stackCount);
+                    float fee = ComputeTransferFee(takeCount, dist);
+                    if (!TryPayFromNetwork(srcComp, remotes, fee))
+                    {
+                        sawFeeIssue = true;
+                        continue;
+                    }
+
+                    int actualMoved = MoveItemIntoTerminal(t, takeCount, terminal);
+                    if (actualMoved <= 0)
+                    {
+                        srcComp.AcceptFluidFromPipe(srcComp.ActiveImpuritySlot, fee);
+                        sawRoomIssue = true;
+                        continue;
+                    }
+
+                    movedCount += actualMoved;
+                    paidFee += fee;
+                    remaining -= actualMoved;
+
+                    FleckMaker.ThrowMicroSparks(srcVault.DrawPos, srcVault.Map);
+                    FleckMaker.ThrowMicroSparks(terminal.DrawPos, terminal.Map);
+                }
+            }
+
+            if (movedCount > 0) return AetherTransferResult.Success;
+            if (!sawMatchingItem) return AetherTransferResult.ItemNotFound;
+            if (sawFeeIssue) return AetherTransferResult.InsufficientAether;
+            if (sawRoomIssue) return AetherTransferResult.DestinationFull;
+            return AetherTransferResult.ItemNotFound;
+        }
+
+        private static bool HasRoomInCell(Map map, IntVec3 cell, int maxStacks, Thing sample)
+        {
+            List<Thing> things = map.thingGrid.ThingsListAtFast(cell);
+            int stacks = 0;
+            for (int i = 0; i < things.Count; i++)
+            {
+                Thing t = things[i];
+                if (t == null || t.Destroyed || t.def.category != ThingCategory.Item) continue;
+                stacks++;
+                if (t.def == sample.def && t.CanStackWith(sample) && t.stackCount < t.def.stackLimit)
+                    return true;
+            }
+            return stacks < maxStacks;
+        }
+
+        private static int MoveItemIntoTerminal(Thing source, int count, Building_AetherStorageTerminal terminal)
+        {
+            if (source == null || source.Destroyed || !source.Spawned || count <= 0) return 0;
+
+            int moved = 0;
+            int left = count;
+            var existing = new List<Thing>(terminal.Map.thingGrid.ThingsListAtFast(terminal.Position));
+            for (int i = 0; i < existing.Count && left > 0; i++)
+            {
+                Thing dst = existing[i];
+                if (dst == null || dst.Destroyed || dst.def != source.def || !dst.CanStackWith(source)) continue;
+                int space = dst.def.stackLimit - dst.stackCount;
+                if (space <= 0) continue;
+                int chunk = Mathf.Min(space, left);
+                Thing split = chunk >= source.stackCount ? source : source.SplitOff(chunk);
+                if (dst.TryAbsorbStack(split, respectStackLimit: true))
+                {
+                    terminal.MarkItemAsPulled(dst);
+                    moved += chunk;
+                    left -= chunk;
+                }
+                else if (split != source)
+                {
+                    source.TryAbsorbStack(split, respectStackLimit: false);
+                }
+                if (source.Destroyed)
+                    return moved;
+            }
+
+            if (left > 0 && !source.Destroyed && terminal.GetStoredStackCount() < terminal.MaxItemsInCell)
+            {
+                IntVec3 origPos = source.Position;
+                bool whole = left >= source.stackCount;
+                Thing toMove = whole ? source : source.SplitOff(left);
+                if (toMove.Spawned)
+                    toMove.DeSpawn(DestroyMode.Vanish);
+
+                if (GenPlace.TryPlaceThing(toMove, terminal.Position, terminal.Map, ThingPlaceMode.Direct))
+                {
+                    terminal.MarkItemAsPulled(toMove);
+                    moved += left;
+                }
+                else if (!toMove.Destroyed && origPos.InBounds(terminal.Map))
+                {
+                    GenPlace.TryPlaceThing(toMove, origPos, terminal.Map, ThingPlaceMode.Direct);
+                }
+            }
+            return moved;
+        }
+
+        private static bool TryPayFromNetwork(CompAetherStorage primary, List<Building_AetherStorage> allLinked, float fee)
+        {
+            if (fee <= 0.0001f) return true;
+            float totalAvail = primary != null ? primary.AvailableTransferAether : 0f;
+            for (int i = 0; i < allLinked.Count; i++)
+            {
+                CompAetherStorage c = allLinked[i].AetherComp;
+                if (c != null && c != primary)
+                    totalAvail += c.AvailableTransferAether;
+            }
+            if (totalAvail + 0.0001f < fee)
+                return false;
+
+            float rem = fee;
+            if (primary != null && primary.AvailableTransferAether > 0f)
+            {
+                float take = Mathf.Min(rem, primary.AvailableTransferAether);
+                if (primary.TryConsumeTransferFee(take))
+                    rem -= take;
+            }
+            for (int i = 0; i < allLinked.Count && rem > 0.0001f; i++)
+            {
+                CompAetherStorage c = allLinked[i].AetherComp;
+                if (c == null || c == primary || c.AvailableTransferAether <= 0f) continue;
+                float take = Mathf.Min(rem, c.AvailableTransferAether);
+                if (c.TryConsumeTransferFee(take))
+                    rem -= take;
+            }
+            return rem <= 0.001f;
         }
 
         /// <summary>

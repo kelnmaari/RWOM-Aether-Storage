@@ -10,4 +10,6 @@
   <TM_AS_Vault_256.description>1マスに最大256スタックを収納する大容量マスターステイシス保管庫。太陽フレアとEMPに完全耐性があります。減圧時も保管品は安全です。</TM_AS_Vault_256.description>
   <TM_AS_Vault_512.label>エーテル保管庫 V (512)</TM_AS_Vault_512.label>
   <TM_AS_Vault_512.description>ポケットディメンションを内包し、1マスに最大512スタックを収納する大魔導師のテッセラクト保管庫。太陽フレアとEMPに完全耐性があります。減圧時も保管品は安全です。</TM_AS_Vault_512.description>
+  <TM_AS_WallTerminal.label>エーテル・アクセスターミナル</TM_AS_WallTerminal.label>
+  <TM_AS_WallTerminal.description>エーテル配管網に接続するコンパクトな壁掛けルーン端末。入植者が運び込んだアイテムを、同種アイテムと空きがある最寄りの加圧保管庫（または最寄りの空き保管庫）へ自動転送します。エーテル網タブから直接引き出せるほか、周囲8マスの作業台にも自動で素材を供給します。</TM_AS_WallTerminal.description>
 </LanguageData>

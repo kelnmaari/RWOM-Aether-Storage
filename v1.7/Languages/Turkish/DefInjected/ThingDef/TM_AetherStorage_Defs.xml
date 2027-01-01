@@ -10,4 +10,6 @@
   <TM_AS_Vault_256.description>Tek karede 256 eşya yığınına kadar saklayan yüksek kapasiteli usta staz Eter mahzeni. Güneş patlamaları ve EMP'ye bağışıktır. Basınç düşerse eşyalar güvenle içeride kalır.</TM_AS_Vault_256.description>
   <TM_AS_Vault_512.label>eter mahzeni V (512)</TM_AS_Vault_512.label>
   <TM_AS_Vault_512.description>Tek karede 512 eşya yığınına kadar tutabilen devasa bir cep boyutunu askıda tutan başbüyücü teserakt mahzeni. Güneş patlamaları ve EMP'ye bağışıktır. Basınç düşerse eşyalar güvenle içeride kalır.</TM_AS_Vault_512.description>
+  <TM_AS_WallTerminal.label>eter erişim terminali</TM_AS_WallTerminal.label>
+  <TM_AS_WallTerminal.description>Eter boru ağına bağlı kompakt, duvara monte rünik bir arayüz. Kolonistler eşyaları buraya taşıyarak benzer eşya ve boş yer bulunan en yakın basınçlı kasaya (veya en yakın boş kasaya) otomatik olarak yönlendirebilir. Ayrıca eşyaları doğrudan çekmek için Eter Ağı sekmesi sunar ve 8 kare içindeki çalışma tezgahlarına hizmet verir.</TM_AS_WallTerminal.description>
 </LanguageData>

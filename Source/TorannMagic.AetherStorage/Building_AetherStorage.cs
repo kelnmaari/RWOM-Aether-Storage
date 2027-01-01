@@ -84,7 +84,15 @@ namespace TorannMagic.AetherStorage
 
         public bool CanAcceptDeposit(Thing t)
         {
-            if (t == null || !base.Accepts(t)) return false;
+            // Check StorageSettings directly instead of base.Accepts(t): Harmony patches
+            // Building_Storage.Accepts(Thing), so calling base.Accepts(t) here causes infinite recursion.
+            if (t == null || settings == null || !settings.AllowedToAccept(t)) return false;
+            return CanAcceptAdditionalDeposit(t);
+        }
+
+        internal bool CanAcceptAdditionalDeposit(Thing t)
+        {
+            if (t == null) return false;
             CompAetherStorage comp = AetherComp;
             if (comp == null || comp.IsOperatingNow)
                 return true;
@@ -122,7 +130,101 @@ namespace TorannMagic.AetherStorage
                     isActive = () => comp.HideStoredItems,
                     toggleAction = comp.ToggleHideStoredItems
                 };
+
+                yield return new Command_Toggle_FreeSlots(this, comp);
             }
+        }
+
+        public static void SetAllFreeSlotsOverlayOnMap(Map map, bool show)
+        {
+            if (map?.listerBuildings?.allBuildingsColonist == null) return;
+            var buildings = map.listerBuildings.allBuildingsColonist;
+            for (int i = 0; i < buildings.Count; i++)
+            {
+                if (buildings[i] is Building_AetherStorage v && v.AetherComp != null)
+                    v.AetherComp.ShowFreeSlotsOverlay = show;
+            }
+        }
+
+        private sealed class Command_Toggle_FreeSlots : Command_Toggle
+        {
+            private readonly Building_AetherStorage vault;
+
+            public Command_Toggle_FreeSlots(Building_AetherStorage vault, CompAetherStorage comp)
+            {
+                this.vault = vault;
+                defaultLabel = "TM_AS_ToggleFreeSlots".Translate();
+                defaultDesc = "TM_AS_ToggleFreeSlotsDesc".Translate();
+                icon = TexCommand.GatherSpotActive;
+                isActive = () => comp.ShowFreeSlotsOverlay;
+                toggleAction = () => comp.ShowFreeSlotsOverlay = !comp.ShowFreeSlotsOverlay;
+            }
+
+            public override IEnumerable<FloatMenuOption> RightClickFloatMenuOptions
+            {
+                get
+                {
+                    if (vault?.Map == null) yield break;
+                    Map map = vault.Map;
+                    yield return new FloatMenuOption("TM_AS_FreeSlots_ShowAll".Translate(), () => SetAllFreeSlotsOverlayOnMap(map, true));
+                    yield return new FloatMenuOption("TM_AS_FreeSlots_HideAll".Translate(), () => SetAllFreeSlotsOverlayOnMap(map, false));
+                }
+            }
+        }
+
+        public override void DrawGUIOverlay()
+        {
+            base.DrawGUIOverlay();
+            if (!Spawned || Map == null) return;
+            if (Find.CameraDriver != null && Find.CameraDriver.CurrentZoom > CameraZoomRange.Middle)
+                return;
+
+            CompAetherStorage comp = AetherComp;
+            if (comp == null || !comp.ShowFreeSlotsOverlay) return;
+
+            int maxStacks = Mathf.Max(1, comp.EffectiveMaxStacks);
+            int usedStacks = GetStoredStackCount();
+            int freeStacks = Mathf.Max(0, maxStacks - usedStacks);
+
+            Vector2 screenPos = GenMapUI.LabelDrawPosFor(this, 0.62f);
+            string label = freeStacks.ToString();
+
+            GameFont prevFont = Text.Font;
+            TextAnchor prevAnchor = Text.Anchor;
+            Color prevColor = GUI.color;
+
+            Text.Font = GameFont.Tiny;
+            Vector2 textSize = Text.CalcSize(label);
+            float padX = 5f;
+            float w = Mathf.Max(22f, textSize.x + padX * 2f);
+            float h = 16f;
+            Rect pill = new Rect(screenPos.x - w * 0.5f, screenPos.y - h * 0.5f, w, h);
+
+            Color accent;
+            if (freeStacks == 0)
+                accent = new Color(0.98f, 0.36f, 0.34f, 0.95f);
+            else if (comp.IsOperatingNow)
+                accent = new Color(0.36f, 0.94f, 1.00f, 0.95f);
+            else
+                accent = new Color(0.96f, 0.64f, 0.24f, 0.92f);
+
+            // Soft aetheric outer glow
+            Rect glow = pill.ExpandedBy(1.5f);
+            Widgets.DrawBoxSolid(glow, new Color(accent.r, accent.g, accent.b, 0.18f));
+            // Dark slate inner backing
+            Widgets.DrawBoxSolid(pill, new Color(0.05f, 0.10f, 0.16f, 0.80f));
+            // Crisp glowing border
+            GUI.color = new Color(accent.r, accent.g, accent.b, 0.72f);
+            Widgets.DrawBox(pill, 1);
+
+            // Floating free-slot digit
+            GUI.color = accent;
+            Text.Anchor = TextAnchor.MiddleCenter;
+            Widgets.Label(pill, label);
+
+            GUI.color = prevColor;
+            Text.Anchor = prevAnchor;
+            Text.Font = prevFont;
         }
 
         protected override void DrawAt(Vector3 drawLoc, bool flip = false)

@@ -10,4 +10,6 @@
   <TM_AS_Vault_256.description>Um cofre de estase mestre de alta capacidade que guarda até 256 pilhas em uma única célula. Imune a erupções solares e PEM. Os itens permanecem seguros se a pressão cair.</TM_AS_Vault_256.description>
   <TM_AS_Vault_512.label>cofre de éter V (512)</TM_AS_Vault_512.label>
   <TM_AS_Vault_512.description>Um cofre tesseract de arquimago que mantém uma dimensão de bolso capaz de guardar até 512 pilhas em uma única célula. Imune a erupções solares e PEM. Os itens permanecem seguros se a pressão cair.</TM_AS_Vault_512.description>
+  <TM_AS_WallTerminal.label>terminal de acesso etéreo</TM_AS_WallTerminal.label>
+  <TM_AS_WallTerminal.description>Uma interface rúnica compacta montada na parede e conectada a uma rede de tubos de Éter. Os colonos podem levar itens até ela para encaminhá-los automaticamente ao cofre pressurizado mais próximo que já tenha itens semelhantes com espaço (ou ao cofre livre mais próximo). Também inclui a aba Rede Etérea para retirar itens e atende bancadas em um raio de 8 células.</TM_AS_WallTerminal.description>
 </LanguageData>

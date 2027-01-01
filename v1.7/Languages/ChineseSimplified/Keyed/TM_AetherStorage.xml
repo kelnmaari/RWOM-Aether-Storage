@@ -33,4 +33,16 @@
   <TM_AS_Net_Err_Aether>富余以太不足（传送不会中断静滞）。</TM_AS_Net_Err_Aether>
   <TM_AS_Net_Err_Full>此以太仓库已满。</TM_AS_Net_Err_Full>
   <TM_AS_Net_Err_Generic>传送失败：物品不可用。</TM_AS_Net_Err_Generic>
+  <TM_AS_Term_AutoDeposit>自动存入</TM_AS_Term_AutoDeposit>
+  <TM_AS_Term_AutoDepositDesc>自动将搬运至终端的物品路由至最近且已有同类物品并有空位的增压以太仓库，或最近的空余仓库（支付以太转移费）。通过以太网取出的物品会停留在此处。</TM_AS_Term_AutoDepositDesc>
+  <TM_AS_Term_InspectLinked>以太网络：已连接 {0} 座增压仓库</TM_AS_Term_InspectLinked>
+  <TM_AS_Term_InspectNoLink>以太网络：未连接增压仓库</TM_AS_Term_InspectNoLink>
+  <TM_AS_Term_InspectAutoOn>自动存入：开启</TM_AS_Term_InspectAutoOn>
+  <TM_AS_Term_InspectAutoOff>自动存入：暂停</TM_AS_Term_InspectAutoOff>
+  <TM_AS_Term_InspectHeld>待取走：{0} 组</TM_AS_Term_InspectHeld>
+  <TM_AS_Term_Routed>上次转移：{0}x {1} -&gt; {2} ({3} u)</TM_AS_Term_Routed>
+  <TM_AS_ToggleFreeSlots>显示空余组数</TM_AS_ToggleFreeSlots>
+  <TM_AS_ToggleFreeSlotsDesc>切换此仓库上方悬浮的空余堆叠以太数字徽标。右键可对地图上所有仓库统一显示或隐藏。</TM_AS_ToggleFreeSlotsDesc>
+  <TM_AS_FreeSlots_ShowAll>在所有仓库上显示（地图）</TM_AS_FreeSlots_ShowAll>
+  <TM_AS_FreeSlots_HideAll>在所有仓库上隐藏（地图）</TM_AS_FreeSlots_HideAll>
 </LanguageData>

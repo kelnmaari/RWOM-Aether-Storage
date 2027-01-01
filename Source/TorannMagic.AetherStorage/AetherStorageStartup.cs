@@ -22,7 +22,8 @@ namespace TorannMagic.AetherStorage
             "TM_AS_Vault_64",
             "TM_AS_Vault_128",
             "TM_AS_Vault_256",
-            "TM_AS_Vault_512"
+            "TM_AS_Vault_512",
+            "TM_AS_WallTerminal"
         };
 
         private static bool initialized;
@@ -98,6 +99,25 @@ namespace TorannMagic.AetherStorage
     }
 
     /// <summary>
+    /// Hides floating stack-count number labels over stored items when hideStoredItems is enabled.
+    /// </summary>
+    [HarmonyPatch(typeof(Thing), nameof(Thing.DrawGUIOverlay))]
+    public static class Patch_Thing_DrawGUIOverlayHideInAetherVault
+    {
+        public static bool Prefix(Thing __instance)
+        {
+            if (__instance == null || __instance.def.category != ThingCategory.Item || !__instance.Spawned || __instance.Map == null)
+                return true;
+
+            Building edifice = __instance.Position.GetEdifice(__instance.Map);
+            if (edifice is Building_AetherStorage vault && vault.AetherComp?.HideStoredItems == true)
+                return false;
+
+            return true;
+        }
+    }
+
+    /// <summary>
     /// Enforces safe depressurization deposit rules on Aether Vaults:
     /// existing items stay safely inside, but new stacks beyond unpoweredMaxStacks wait until pressurized.
     /// </summary>
@@ -106,10 +126,27 @@ namespace TorannMagic.AetherStorage
     {
         public static void Postfix(Building_Storage __instance, Thing t, ref bool __result)
         {
-            if (!__result || __instance is not Building_AetherStorage vault)
+            if (!__result)
                 return;
-            if (!vault.CanAcceptDeposit(t))
+
+            if (__instance is Building_AetherStorage vault)
+            {
+                // Original Building_Storage.Accepts already passed; check only vault-specific deposit limits.
+                if (!vault.CanAcceptAdditionalDeposit(t))
+                    __result = false;
+                return;
+            }
+
+            // Prevent infinite hauling/Aether-fee loops: never haul an item FROM a pressurized vault
+            // straight into an auto-depositing Wall Access Terminal on the same Aether pipe network.
+            if (__instance is Building_AetherStorageTerminal term && term.AutoDeposit
+                && t != null && t.Spawned && t.Map != null
+                && t.Position.GetEdifice(t.Map) is Building_AetherStorage srcVault
+                && srcVault.AetherComp?.IsOperatingNow == true
+                && AetherVaultNetwork.GetLinkedPressurizedVaults(term).Contains(srcVault))
+            {
                 __result = false;
+            }
         }
     }
 

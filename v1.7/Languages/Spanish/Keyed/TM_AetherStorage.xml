@@ -33,4 +33,16 @@
   <TM_AS_Net_Err_Aether>Éter excedente insuficiente (la estasis no se interrumpe).</TM_AS_Net_Err_Aether>
   <TM_AS_Net_Err_Full>Esta Cámara de Éter está llena.</TM_AS_Net_Err_Full>
   <TM_AS_Net_Err_Generic>Transferencia fallida: objeto no disponible.</TM_AS_Net_Err_Generic>
+  <TM_AS_Term_AutoDeposit>Depósito automático</TM_AS_Term_AutoDeposit>
+  <TM_AS_Term_AutoDepositDesc>Envía automáticamente los objetos depositados en el terminal a la cámara presurizada más cercana que ya contenga objetos similares con espacio, o a la cámara libre más cercana (pagando la tarifa de Éter). Los objetos extraídos por Red Etérea permanecen aquí.</TM_AS_Term_AutoDepositDesc>
+  <TM_AS_Term_InspectLinked>Red Etérea: {0} cámara(s) presurizada(s) enlazada(s)</TM_AS_Term_InspectLinked>
+  <TM_AS_Term_InspectNoLink>Red Etérea: sin cámaras presurizadas enlazadas</TM_AS_Term_InspectNoLink>
+  <TM_AS_Term_InspectAutoOn>Depósito automático: activo</TM_AS_Term_InspectAutoOn>
+  <TM_AS_Term_InspectAutoOff>Depósito automático: en pausa</TM_AS_Term_InspectAutoOff>
+  <TM_AS_Term_InspectHeld>En espera de recogida: {0} pila(s)</TM_AS_Term_InspectHeld>
+  <TM_AS_Term_Routed>Última transferencia: {0}x {1} -&gt; {2} ({3} u)</TM_AS_Term_Routed>
+  <TM_AS_ToggleFreeSlots>Mostrar huecos libres</TM_AS_ToggleFreeSlots>
+  <TM_AS_ToggleFreeSlotsDesc>Activa o desactiva la cifra etérea flotante de pilas libres sobre esta cámara. Clic derecho para mostrar u ocultar en todas las cámaras del mapa.</TM_AS_ToggleFreeSlotsDesc>
+  <TM_AS_FreeSlots_ShowAll>Mostrar en todas las cámaras (mapa)</TM_AS_FreeSlots_ShowAll>
+  <TM_AS_FreeSlots_HideAll>Ocultar en todas las cámaras (mapa)</TM_AS_FreeSlots_HideAll>
 </LanguageData>

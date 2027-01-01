@@ -10,4 +10,6 @@
   <TM_AS_Vault_256.description>Una cámara de estasis maestra de alta capacidad que guarda hasta 256 pilas en una sola casilla. Inmune a llamaradas solares y PEM. Los objetos permanecen seguros si baja la presión.</TM_AS_Vault_256.description>
   <TM_AS_Vault_512.label>cámara de éter V (512)</TM_AS_Vault_512.label>
   <TM_AS_Vault_512.description>Una cámara teseracto de archimago que sostiene una dimensión de bolsillo para almacenar hasta 512 pilas en una sola casilla. Inmune a llamaradas solares y PEM. Los objetos permanecen seguros si baja la presión.</TM_AS_Vault_512.description>
+  <TM_AS_WallTerminal.label>terminal de acceso etéreo</TM_AS_WallTerminal.label>
+  <TM_AS_WallTerminal.description>Una interfaz rúnica compacta montada en la pared y conectada a una red de tuberías de Éter. Los colonos pueden depositar objetos para enviarlos automáticamente a la cámara presurizada más cercana con objetos similares y espacio libre (o a la cámara libre más cercana). También ofrece la pestaña Red Etérea para extraer objetos y abastece bancos de trabajo en un radio de 8 casillas.</TM_AS_WallTerminal.description>
 </LanguageData>

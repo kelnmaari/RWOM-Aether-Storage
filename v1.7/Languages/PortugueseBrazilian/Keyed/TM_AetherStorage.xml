@@ -33,4 +33,16 @@
   <TM_AS_Net_Err_Aether>Éter excedente insuficiente (a estase é preservada).</TM_AS_Net_Err_Aether>
   <TM_AS_Net_Err_Full>Este Cofre de Éter está cheio.</TM_AS_Net_Err_Full>
   <TM_AS_Net_Err_Generic>Falha na transferência: item indisponível.</TM_AS_Net_Err_Generic>
+  <TM_AS_Term_AutoDeposit>Depósito automático</TM_AS_Term_AutoDeposit>
+  <TM_AS_Term_AutoDepositDesc>Encaminha automaticamente itens trazidos ao terminal para o cofre pressurizado mais próximo que já tenha itens semelhantes com espaço, ou o cofre livre mais próximo (pagando a taxa de Éter). Itens puxados pela Rede Etérea ficam parados aqui.</TM_AS_Term_AutoDepositDesc>
+  <TM_AS_Term_InspectLinked>Rede Etérea: {0} cofre(s) pressurizado(s) conectado(s)</TM_AS_Term_InspectLinked>
+  <TM_AS_Term_InspectNoLink>Rede Etérea: nenhum cofre pressurizado conectado</TM_AS_Term_InspectNoLink>
+  <TM_AS_Term_InspectAutoOn>Depósito automático: ativo</TM_AS_Term_InspectAutoOn>
+  <TM_AS_Term_InspectAutoOff>Depósito automático: pausado</TM_AS_Term_InspectAutoOff>
+  <TM_AS_Term_InspectHeld>Aguardando retirada: {0} pilha(s)</TM_AS_Term_InspectHeld>
+  <TM_AS_Term_Routed>Última transferência: {0}x {1} -&gt; {2} ({3} u)</TM_AS_Term_Routed>
+  <TM_AS_ToggleFreeSlots>Mostrar espaços livres</TM_AS_ToggleFreeSlots>
+  <TM_AS_ToggleFreeSlotsDesc>Alterna o número etéreo flutuante de pilhas livres acima deste cofre. Clique com o botão direito para mostrar ou ocultar em todos os cofres do mapa.</TM_AS_ToggleFreeSlotsDesc>
+  <TM_AS_FreeSlots_ShowAll>Mostrar em todos os cofres (mapa)</TM_AS_FreeSlots_ShowAll>
+  <TM_AS_FreeSlots_HideAll>Ocultar em todos os cofres (mapa)</TM_AS_FreeSlots_HideAll>
 </LanguageData>

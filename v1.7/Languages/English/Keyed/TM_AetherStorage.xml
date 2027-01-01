@@ -33,4 +33,16 @@
   <TM_AS_Net_Err_Aether>Not enough surplus Aether (transfers never break stasis).</TM_AS_Net_Err_Aether>
   <TM_AS_Net_Err_Full>This Aether Vault is full.</TM_AS_Net_Err_Full>
   <TM_AS_Net_Err_Generic>Transfer failed: item unavailable.</TM_AS_Net_Err_Generic>
+  <TM_AS_Term_AutoDeposit>Auto-deposit</TM_AS_Term_AutoDeposit>
+  <TM_AS_Term_AutoDepositDesc>Automatically route items hauled into this terminal to the closest pressurized vault that already holds matching goods with room, or the nearest free vault (paying the Aether transfer fee). Items pulled via Aether Net stay parked here.</TM_AS_Term_AutoDepositDesc>
+  <TM_AS_Term_InspectLinked>Aether Net: {0} linked pressurized vault(s)</TM_AS_Term_InspectLinked>
+  <TM_AS_Term_InspectNoLink>Aether Net: no linked pressurized vaults</TM_AS_Term_InspectNoLink>
+  <TM_AS_Term_InspectAutoOn>Auto-deposit: active</TM_AS_Term_InspectAutoOn>
+  <TM_AS_Term_InspectAutoOff>Auto-deposit: paused</TM_AS_Term_InspectAutoOff>
+  <TM_AS_Term_InspectHeld>Parked for pickup: {0} stack(s)</TM_AS_Term_InspectHeld>
+  <TM_AS_Term_Routed>Last transfer: {0}x {1} -&gt; {2} ({3} u)</TM_AS_Term_Routed>
+  <TM_AS_ToggleFreeSlots>Show free slots</TM_AS_ToggleFreeSlots>
+  <TM_AS_ToggleFreeSlotsDesc>Toggle the floating Aether badge showing free stack slots above this vault. Right-click to show or hide on all vaults on the map.</TM_AS_ToggleFreeSlotsDesc>
+  <TM_AS_FreeSlots_ShowAll>Show on all vaults (map)</TM_AS_FreeSlots_ShowAll>
+  <TM_AS_FreeSlots_HideAll>Hide on all vaults (map)</TM_AS_FreeSlots_HideAll>
 </LanguageData>

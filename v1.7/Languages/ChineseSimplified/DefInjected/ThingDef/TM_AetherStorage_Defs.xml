@@ -10,4 +10,6 @@
   <TM_AS_Vault_256.description>大容量大师级静滞以太仓库，单格最多存放 256 组物品。免疫太阳耀斑和 EMP。失压时现有物品会安全保留在内。</TM_AS_Vault_256.description>
   <TM_AS_Vault_512.label>以太仓库 V (512)</TM_AS_Vault_512.label>
   <TM_AS_Vault_512.description>大法师巅峰杰作——超立方体口袋维度仓库，单格最多存放 512 组物品。免疫太阳耀斑和 EMP。失压时现有物品会安全保留在内。</TM_AS_Vault_512.description>
+  <TM_AS_WallTerminal.label>以太存取终端</TM_AS_WallTerminal.label>
+  <TM_AS_WallTerminal.description>连接到以太管道网络的紧凑型壁挂符文终端。殖民者可将物品搬运至此，自动路由至最近且已有同类物品并有空位的增压仓库（或最近的空余仓库）。同时提供“以太网络”标签页用于直接取物，并为8格内的工作台提供远程取料服务。</TM_AS_WallTerminal.description>
 </LanguageData>
