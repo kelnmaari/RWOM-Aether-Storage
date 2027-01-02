@@ -142,6 +142,105 @@ namespace TorannMagic.AetherStorage
                 frame.storageSettings = settings;
             }
         }
+
+        private static readonly string[] VaultTierPrefixes =
+        {
+            "TM_AS_Vault_512",
+            "TM_AS_Vault_256",
+            "TM_AS_Vault_128",
+            "TM_AS_Vault_64",
+            "TM_AS_Vault_32"
+        };
+
+        /// <summary>
+        /// Parses ThingIDs for TM_AS_Vault_32/64/128/256/512 safely.
+        /// Vault defNames end in digits, so vanilla ThingID concatenation (defName + thingIDNumber)
+        /// causes RimWorld's trailing-digit regex to prepend the tier digits on every load/save cycle,
+        /// eventually overflowing Int32 and breaking CrossRefHandler load IDs (e.g. /storageGroup).
+        /// </summary>
+        public static bool TryParseVaultThingID(string thingID, out int idNumber)
+        {
+            idNumber = 0;
+            if (string.IsNullOrEmpty(thingID) || !thingID.StartsWith("TM_AS_Vault_", StringComparison.Ordinal))
+                return false;
+
+            for (int i = 0; i < VaultTierPrefixes.Length; i++)
+            {
+                string prefix = VaultTierPrefixes[i];
+                if (!thingID.StartsWith(prefix, StringComparison.Ordinal))
+                    continue;
+
+                if (thingID.Length == prefix.Length)
+                {
+                    idNumber = 0;
+                    return true;
+                }
+
+                string rest = thingID.Substring(prefix.Length);
+                if (rest[0] == '_')
+                {
+                    if (int.TryParse(rest.Substring(1), System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int sepId))
+                    {
+                        idNumber = sepId;
+                        return true;
+                    }
+                    return false;
+                }
+
+                string tierDigits = prefix.Substring("TM_AS_Vault_".Length);
+                // Strip the defName's own tier digits once, and keep stripping repeated tier prefixes
+                // if a legacy save already overflowed Int32 (e.g. TM_AS_Vault_5125125120 -> 5120).
+                while (rest.Length > 0)
+                {
+                    if (int.TryParse(rest, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int parsed))
+                    {
+                        idNumber = parsed;
+                        return true;
+                    }
+                    if (rest.Length > tierDigits.Length && rest.StartsWith(tierDigits, StringComparison.Ordinal))
+                    {
+                        rest = rest.Substring(tierDigits.Length);
+                        continue;
+                    }
+                    break;
+                }
+                return false;
+            }
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// Separates the numeric defName suffix from thingIDNumber for Aether Vaults
+    /// (e.g. "TM_AS_Vault_512_585439") so RimWorld's trailing-digit ThingID parser
+    /// is idempotent across save/load cycles and never overflows Int32.
+    /// </summary>
+    [HarmonyPatch(typeof(Thing), nameof(Thing.ThingID), MethodType.Getter)]
+    public static class Patch_Thing_GetThingID_AetherVault
+    {
+        public static bool Prefix(Thing __instance, ref string __result)
+        {
+            if (__instance is Building_AetherStorage && __instance.def != null && __instance.def.HasThingIDNumber)
+            {
+                __result = __instance.def.defName + "_" + __instance.thingIDNumber;
+                return false;
+            }
+            return true;
+        }
+    }
+
+    [HarmonyPatch(typeof(Thing), nameof(Thing.IDNumberFromThingID))]
+    public static class Patch_Thing_IDNumberFromThingID_AetherVault
+    {
+        public static bool Prefix(string thingID, ref int __result)
+        {
+            if (AetherStorageStartup.TryParseVaultThingID(thingID, out int idNumber))
+            {
+                __result = idNumber;
+                return false;
+            }
+            return true;
+        }
     }
 
     /// <summary>
